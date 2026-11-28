@@ -1,0 +1,7 @@
+__pycache__/
+*.pyc
+out/*.npy
+out/*.npz
+out/*.pkl
+out/*.log
+out/*.zip
