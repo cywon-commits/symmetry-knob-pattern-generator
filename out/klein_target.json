@@ -1,0 +1,130 @@
+{
+ "R_target_same": [
+  {
+   "step": 0,
+   "cores": 2
+  },
+  {
+   "step": 500,
+   "cores": 0
+  },
+  {
+   "step": 2000,
+   "cores": 1
+  },
+  {
+   "step": 8000,
+   "cores": 1
+  },
+  {
+   "step": 20000,
+   "cores": 1
+  },
+  {
+   "step": 40000,
+   "cores": 1
+  }
+ ],
+ "R_target_opp": [
+  {
+   "step": 0,
+   "cores": 2
+  },
+  {
+   "step": 500,
+   "cores": 0
+  },
+  {
+   "step": 2000,
+   "cores": 0
+  },
+  {
+   "step": 8000,
+   "cores": 0
+  },
+  {
+   "step": 20000,
+   "cores": 0
+  },
+  {
+   "step": 40000,
+   "cores": 0
+  }
+ ],
+ "C_target_same": [
+  {
+   "step": 0,
+   "plus": 2,
+   "minus": 0,
+   "wind": 2
+  },
+  {
+   "step": 500,
+   "plus": 2,
+   "minus": 0,
+   "wind": 2
+  },
+  {
+   "step": 2000,
+   "plus": 2,
+   "minus": 0,
+   "wind": 2
+  },
+  {
+   "step": 8000,
+   "plus": 2,
+   "minus": 0,
+   "wind": 2
+  },
+  {
+   "step": 20000,
+   "plus": 2,
+   "minus": 0,
+   "wind": 2
+  },
+  {
+   "step": 40000,
+   "plus": 2,
+   "minus": 0,
+   "wind": 2
+  }
+ ],
+ "C_target_opp": [
+  {
+   "step": 0,
+   "plus": 1,
+   "minus": 1,
+   "wind": 0
+  },
+  {
+   "step": 500,
+   "plus": 0,
+   "minus": 0,
+   "wind": 0
+  },
+  {
+   "step": 2000,
+   "plus": 0,
+   "minus": 0,
+   "wind": 0
+  },
+  {
+   "step": 8000,
+   "plus": 1,
+   "minus": 1,
+   "wind": 0
+  },
+  {
+   "step": 20000,
+   "plus": 1,
+   "minus": 1,
+   "wind": 0
+  },
+  {
+   "step": 40000,
+   "plus": 1,
+   "minus": 1,
+   "wind": 0
+  }
+ ]
+}
