@@ -1,0 +1,51 @@
+"""L1: b = 2 unwinding kinetics and threshold at large L (handoff; see docs/handoff_large.md).
+Hard-spin S^2 helix, ring operator (P = 16, K = 0.19, cap = 10), easy-plane anisotropy D m_z^2, Burgers quadrupole (+2,-2,-2,+2) spacing L/2.
+Usage:  python large_unwind.py --L 256 --D 0.001 --seed 0 --tmax 2000000 --chunk 20000 --out ../../out/large [--gpu]
+Restarts from <out>/unw_L{L}_D{D}_s{seed}.npy if present.  Log: same stem .json (list of rows)."""
+import argparse, json, os, sys, time
+import numpy as np
+sys.path.insert(0, os.path.join(os.path.dirname(__file__), ".."))
+from escape import init                     # quadrupole initial condition (numpy)
+from vec import ring_op
+
+ap = argparse.ArgumentParser()
+ap.add_argument("--L", type=int, required=True); ap.add_argument("--D", type=float, required=True)
+ap.add_argument("--seed", type=int, default=0); ap.add_argument("--tmax", type=int, default=2000000)
+ap.add_argument("--chunk", type=int, default=20000); ap.add_argument("--dt", type=float, default=0.4)
+ap.add_argument("--out", default="../../out/large"); ap.add_argument("--gpu", action="store_true")
+ap.add_argument("--stop_E", type=float, default=3.0)
+a = ap.parse_args()
+xp = np
+if a.gpu:
+    import cupy as xp
+os.makedirs(a.out, exist_ok=True)
+stem = os.path.join(a.out, f"unw_L{a.L}_D{a.D}_s{a.seed}")
+P, K, CAP = 16.0, 0.19, 10.0
+L = a.L
+kx = 2*np.pi*np.fft.fftfreq(L); ky = 2*np.pi*np.fft.rfftfreq(L)
+KX, KY = np.meshgrid(kx, ky, indexing="ij"); Lk_np = ring_op(KX, KY, P, K, CAP)
+Lk = xp.asarray(Lk_np); den = 1.0 + a.dt*Lk; denz = den + a.dt*2.0*a.D
+
+def energy(m):
+    ex = 0.0
+    for c in m:
+        ex += float((c*xp.fft.irfft2(Lk*xp.fft.rfft2(c), s=(L, L))).sum())/2
+    return ex
+
+if os.path.exists(stem + ".npy"):
+    m = xp.asarray(np.load(stem + ".npy")); log = json.load(open(stem + ".json")); t = log[-1]["t"]
+else:
+    m = xp.asarray(init(L, 2, seed=a.seed)); log = []; t = 0
+t0 = time.time()
+while t < a.tmax:
+    for _ in range(a.chunk):
+        F = xp.fft.rfft2(m, axes=(-2, -1))
+        m = xp.stack([xp.fft.irfft2(F[0]/den, s=(L, L)), xp.fft.irfft2(F[1]/den, s=(L, L)), xp.fft.irfft2(F[2]/denz, s=(L, L))])
+        m /= xp.sqrt((m*m).sum(0))
+    t += a.chunk
+    mz2 = m[2]**2; E = energy(m)
+    log.append(dict(t=t, E_ring=E, E_aniso=float(a.D*mz2.sum()), mz2_mean=float(mz2.mean()),
+                    tilt_volume=float(mz2.sum()), area_tilt=float((mz2 > 0.1).mean()), wall=time.time() - t0))
+    np.save(stem + ".npy", np.asarray(m.get() if a.gpu else m, dtype=np.float32)); json.dump(log, open(stem + ".json", "w"), indent=0)
+    print(f"t={t} E={E:.2f} mz2={log[-1]['mz2_mean']:.3f}", flush=True)
+    if E < a.stop_E: break
