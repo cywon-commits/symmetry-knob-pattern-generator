@@ -14,6 +14,8 @@ ap.add_argument("--seed", type=int, default=0); ap.add_argument("--tmax", type=i
 ap.add_argument("--chunk", type=int, default=20000); ap.add_argument("--dt", type=float, default=0.4)
 ap.add_argument("--out", default="../../out/large"); ap.add_argument("--gpu", action="store_true")
 ap.add_argument("--stop_E", type=float, default=3.0)
+ap.add_argument("--plateau", type=int, default=0, help="stop if |E_ring change| < plateau_dE over the last PLATEAU steps (0 = off)")
+ap.add_argument("--plateau_dE", type=float, default=0.1)
 a = ap.parse_args()
 xp = np
 if a.gpu:
@@ -36,7 +38,12 @@ if os.path.exists(stem + ".npy"):
     m = xp.asarray(np.load(stem + ".npy")); log = json.load(open(stem + ".json")); t = log[-1]["t"]
 else:
     m = xp.asarray(init(L, 2, seed=a.seed)); log = []; t = 0
+def frozen(log):
+    if not a.plateau or not log or log[-1]["t"] < a.plateau: return False
+    old = [r for r in log if r["t"] <= log[-1]["t"] - a.plateau]
+    return bool(old) and abs(log[-1]["E_ring"] - old[-1]["E_ring"]) < a.plateau_dE
 t0 = time.time()
+if log and (log[-1]["E_ring"] < a.stop_E or frozen(log)): t = a.tmax   # already finished
 while t < a.tmax:
     for _ in range(a.chunk):
         F = xp.fft.rfft2(m, axes=(-2, -1))
@@ -49,3 +56,4 @@ while t < a.tmax:
     np.save(stem + ".npy", np.asarray(m.get() if a.gpu else m, dtype=np.float32)); json.dump(log, open(stem + ".json", "w"), indent=0)
     print(f"t={t} E={E:.2f} mz2={log[-1]['mz2_mean']:.3f}", flush=True)
     if E < a.stop_E: break
+    if frozen(log): print(f"plateau: |dE| < {a.plateau_dE} over {a.plateau} steps, stop", flush=True); break
