@@ -21,6 +21,7 @@ for k, ty, dv in (("L", int, 256), ("kappa", float, 0.0), ("T", float, 0.01), ("
     ap.add_argument("--" + k, type=ty, default=dv)
 ap.add_argument("--start", default="stripes", choices=("stripes", "quench")); ap.add_argument("--out", default="../../out/large")
 ap.add_argument("--gpu", action="store_true")
+ap.add_argument("--ckpt", type=int, default=10000, help="checkpoint interval (steps); restart resumes from <stem>_ckpt.npz")
 a = ap.parse_args()
 xp = np
 if a.gpu:
@@ -75,12 +76,30 @@ def measure(psi):
                 n_half=ndisc(aN), n_one=winding_count(phiJ, int(P//4)), eta2=eta(rb, g2), eta1=eta(rb, g1),
                 G2=g2[::4].tolist(), G1=g1[::4].tolist())
 
-log = []; t0 = time.time()
-for it in range(1, a.eq + a.meas + 1):
+log = []; t0 = time.time(); it0 = 0; ck = stem + "_ckpt.npz"
+if os.path.exists(stem + ".json") and json.load(open(stem + ".json")).get("done"):
+    print("already done", flush=True); sys.exit(0)
+if os.path.exists(ck):   # resume: field, step, RNG state, measurement log
+    z = np.load(ck, allow_pickle=False); psi = xp.asarray(z["psi"]); it0 = int(z["it"])
+    if not a.gpu: rng.bit_generator.state = json.loads(str(z["rng"]))
+    log = json.load(open(stem + ".json"))["rows"] if os.path.exists(stem + ".json") else []
+    log = [r for r in log if r["t"] <= it0]
+    print(f"resume from it={it0}, {len(log)} rows", flush=True)
+
+def checkpoint(it):
+    tmp = stem + "_ckpt.tmp.npz"
+    np.savez(tmp, psi=np.asarray(psi.get() if a.gpu else psi, dtype=np.complex128), it=it,
+             rng=json.dumps(rng.bit_generator.state if not a.gpu else {}))
+    os.replace(tmp, ck)
+
+for it in range(it0 + 1, a.eq + a.meas + 1):
     r = psi + a.dt*(a.kappa*xp.conj(psi) - xp.abs(psi)**2*psi) + amp*(rng.standard_normal((L, L)) + 1j*rng.standard_normal((L, L)))
     psi = xp.fft.ifft2(xp.fft.fft2(r)/den)
     if it > a.eq and it % a.every == 0:
         row = measure(psi); row["t"] = it; log.append(row)
-        json.dump(dict(args=vars(a), rows=log), open(stem + ".json", "w"))
+        json.dump(dict(args=vars(a), rows=log), open(stem + ".json.tmp", "w")); os.replace(stem + ".json.tmp", stem + ".json")
         np.save(stem + ".npy", np.asarray(psi.get() if a.gpu else psi, dtype=np.complex64))
         print(it, {k: (round(v, 3) if isinstance(v, float) else v) for k, v in row.items() if k not in ("G1", "G2")}, f"wall={time.time()-t0:.0f}s", flush=True)
+    if it % a.ckpt == 0 or (it > a.eq and it % a.every == 0): checkpoint(it)
+json.dump(dict(args=vars(a), rows=log, done=True), open(stem + ".json", "w"))
+if os.path.exists(ck): os.remove(ck)
