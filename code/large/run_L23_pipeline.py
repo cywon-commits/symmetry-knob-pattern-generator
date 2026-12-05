@@ -71,5 +71,15 @@ print(time.strftime("%F %T"), "stage B plan:", json.dumps(plan), flush=True)
 # ---- stage B
 for L in (128, 256, 512):
     run_all([(L, float(k), T, "stripes") for k, p in plan.items() for T in p["temps"]], f"stage B L={L}")
+# ---- stage C (added after stage B; fills gaps seen in the stage-B results)
+#  melt: kappa = 0.2 melting was above the stage-B grid at L >= 256; nematic -> isotropic window lies between grid points
+#  binder: chirality Binder crossing brackets (0.342, 0.368) for kappa = 0.1 and (0.0733, 0.0881) for kappa = 0.2
+MELT = {0.0: (0.47, 0.475, 0.48, 0.485, 0.49, 0.495), 0.1: (0.59, 0.62, 0.63, 0.64, 0.65),
+        0.2: (0.72, 0.75, 0.78, 0.81, 0.84, 0.87, 0.9), 0.3: (0.92, 0.94, 0.96, 0.98, 1.0, 1.05)}
+BINDER = {0.1: (0.35, 0.355, 0.36), 0.2: (0.077, 0.08, 0.084)}
+jobsC = [(L, k, T, "stripes") for L in (128, 256, 512) for k, Ts in BINDER.items() for T in Ts]
+jobsC += [(L, k, T, "stripes") for L in (128, 256) for k, Ts in MELT.items() for T in Ts]
+jobsC += [(512, k, T, "stripes") for k, Ts in MELT.items() for T in Ts]
+run_all(jobsC, "stage C")
 subprocess.run([sys.executable, "analyze_L23.py"], cwd=HERE)
 print(time.strftime("%F %T"), "pipeline complete", flush=True)
