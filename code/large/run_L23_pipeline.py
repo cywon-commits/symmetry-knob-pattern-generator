@@ -22,9 +22,9 @@ def stem(L, k, T, start, s=0): return f"ph_L{L}_k{k}_T{T}_{start}_s{s}"
 def done(job): f = os.path.join(OUT, stem(*job) + ".json"); return os.path.exists(f) and json.load(open(f)).get("done", False)
 
 def run(job):
-    L, k, T, start = job
+    L, k, T, start = job[:4]; seed = job[4] if len(job) > 4 else 0
     if done(job): return
-    cmd = [sys.executable, "large_phase.py", "--L", str(L), "--kappa", str(k), "--T", str(T), "--seed", "0", "--start", start, *COMMON, "--out", OUT]
+    cmd = [sys.executable, "large_phase.py", "--L", str(L), "--kappa", str(k), "--T", str(T), "--seed", str(seed), "--start", start, *COMMON, "--out", OUT]
     env = dict(os.environ, OMP_NUM_THREADS="1", OPENBLAS_NUM_THREADS="1")
     for attempt in range(3):
         with open(os.path.join(LOGS, stem(*job) + ".log"), "a") as fh:
@@ -81,5 +81,11 @@ jobsC = [(L, k, T, "stripes") for L in (128, 256, 512) for k, Ts in BINDER.items
 jobsC += [(L, k, T, "stripes") for L in (128, 256) for k, Ts in MELT.items() for T in Ts]
 jobsC += [(512, k, T, "stripes") for k, Ts in MELT.items() for T in Ts]
 run_all(jobsC, "stage C")
+
+# ---- stage D: history check at the kappa = 0 (C) transition, which looked first-order in stage C
+#  quench start (cooling from disorder) vs stripes start (heating from order), plus a second seed of the stripes start
+TD = (0.465, 0.47, 0.475, 0.48, 0.485)
+jobsD = [(L, 0.0, T, "quench") for L in (256, 512) for T in TD] + [(256, 0.0, T, "stripes", 1) for T in TD]
+run_all(jobsD, "stage D")
 subprocess.run([sys.executable, "analyze_L23.py"], cwd=HERE)
 print(time.strftime("%F %T"), "pipeline complete", flush=True)
