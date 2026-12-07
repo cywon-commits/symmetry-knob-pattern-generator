@@ -1,0 +1,74 @@
+{
+ "unw_L224_D0.0_s0.npz": {
+  "L": 224,
+  "D": 0.0,
+  "seed": 0,
+  "t_last": 2000000,
+  "E_ring_last": 29.960262910107204,
+  "done": true,
+  "sha256_src": "b31a0e6ceb8347c675a21d4468141cca298836da918bc675928e3f5c28bab444"
+ },
+ "unw_L224_D0.0_s1.npz": {
+  "L": 224,
+  "D": 0.0,
+  "seed": 1,
+  "t_last": 2000000,
+  "E_ring_last": 29.080500737118,
+  "done": true,
+  "sha256_src": "9dafb25c6c92df7b6877d425985f491bb2a933fb6c95d55e1be9b5a2b354943c"
+ },
+ "unw_L224_D0.002_s0.npz": {
+  "L": 224,
+  "D": 0.002,
+  "seed": 0,
+  "t_last": 220000,
+  "E_ring_last": 37.91512318393446,
+  "done": true,
+  "sha256_src": "b6c178692be41cec4b806679be08b6b084fadaf696bc14d8dc0c41c393c90a01"
+ },
+ "unw_L224_D0.002_s1.npz": {
+  "L": 224,
+  "D": 0.002,
+  "seed": 1,
+  "t_last": 250000,
+  "E_ring_last": 38.195669179764266,
+  "done": true,
+  "sha256_src": "26a895314a57b2fef1dcc1c170ffbd788df0d54448dc404a3d72635a29d01fb1"
+ },
+ "unw_L320_D0.0_s0.npz": {
+  "L": 320,
+  "D": 0.0,
+  "seed": 0,
+  "t_last": 2000000,
+  "E_ring_last": 29.674008251751484,
+  "done": true,
+  "sha256_src": "e3824e56ac991ab861a909b4a27ca167328e071b151831dfcf0dd0cef91aa3e8"
+ },
+ "unw_L320_D0.0_s1.npz": {
+  "L": 320,
+  "D": 0.0,
+  "seed": 1,
+  "t_last": 2000000,
+  "E_ring_last": 29.5856619942192,
+  "done": true,
+  "sha256_src": "71ecf339c2eba31979638f30105424864c0339500a7ddbcb7b9da3f820db0910"
+ },
+ "unw_L320_D0.002_s0.npz": {
+  "L": 320,
+  "D": 0.002,
+  "seed": 0,
+  "t_last": 570000,
+  "E_ring_last": 41.65245088696493,
+  "done": true,
+  "sha256_src": "05ad0025a588a9b711e4d0ef1b57f5bcfd55127de741daab219d2cac0729571f"
+ },
+ "unw_L320_D0.002_s1.npz": {
+  "L": 320,
+  "D": 0.002,
+  "seed": 1,
+  "t_last": 570000,
+  "E_ring_last": 41.589059246591624,
+  "done": true,
+  "sha256_src": "6a5dc8498a4e40e5f2f496f15180782333d0cc1c7809fa84eae2e8e9cc283dc3"
+ }
+}

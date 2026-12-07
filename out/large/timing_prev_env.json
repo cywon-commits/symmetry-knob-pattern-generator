@@ -1,0 +1,45 @@
+{
+ "phase_L128": {
+  "n": 16632,
+  "median_s_per_1k": 3.0,
+  "p10": 2.5,
+  "p90": 3.5
+ },
+ "phase_L256": {
+  "n": 8316,
+  "median_s_per_1k": 17.5,
+  "p10": 13.5,
+  "p90": 18.0
+ },
+ "phase_L512": {
+  "n": 7821,
+  "median_s_per_1k": 89.0,
+  "p10": 71.5,
+  "p90": 91.5
+ },
+ "unwind_L224": {
+  "n": 1426,
+  "median_s_per_1k": 10.436618280410766,
+  "p10": 10.096398460865021,
+  "p90": 10.883030092716217
+ },
+ "unwind_L256": {
+  "n": 1426,
+  "median_s_per_1k": 14.931504237651826,
+  "p10": 14.46800776720047,
+  "p90": 15.48958330154419
+ },
+ "unwind_L320": {
+  "n": 1555,
+  "median_s_per_1k": 25.380713510513303,
+  "p10": 24.492511138916015,
+  "p90": 25.929375128746035
+ },
+ "unwind_L384": {
+  "n": 1494,
+  "median_s_per_1k": 36.551206946372986,
+  "p10": 35.21895141601563,
+  "p90": 37.285591108798975
+ },
+ "_note": "wall time per 1000 steps while the queue ran NPROC processes concurrently (see run_L1_queue.sh / run_L23_pipeline.py --nproc); phase includes measurements"
+}
