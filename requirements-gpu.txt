@@ -1,0 +1,1 @@
+cupy-cuda12x>=13   # NVIDIA GPU, CUDA 12; use cupy-cuda11x for CUDA 11. Optional: drivers run on CPU without it.

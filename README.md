@@ -41,6 +41,8 @@ python code/epfig.py       # → out/figEP1.png
 
 대부분의 그림 스크립트는 실행 스크립트가 만든 `*.npy`를 읽는다. 원시 배열이 저장소에 없으므로, 그림을 다시 그리려면 해당 `run_*.py`를 먼저 실행해야 한다. 한글 그림에는 Noto Sans CJK KR 글꼴이 필요하다(`code/style.py`).
 
+큰 계산(`code/large/`): 의뢰서 `docs/handoff_large.md`, `docs/handoff_large2.md`, 결과 `docs/results_large.md`. 새 기계에서 돌릴 때는 `docs/new_env_setup.md`를 먼저 본다.
+
 ## 모듈 지도
 
 | 파일 | 역할 | 문서 절 |

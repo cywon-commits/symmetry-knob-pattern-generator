@@ -23,12 +23,13 @@ ap.add_argument("--start", default="stripes", choices=("stripes", "stripes_mixed
 ap.add_argument("--gpu", action="store_true")
 ap.add_argument("--eevery", type=int, default=0, help="record the energy per site every EEVERY steps during measurement (0 = off); stored as E_series")
 ap.add_argument("--ckpt", type=int, default=10000, help="checkpoint interval (steps); restart resumes from <stem>_ckpt.npz")
+ap.add_argument("--tag", default="", help="suffix for output names (handoff 2 uses _h2) so new runs never collide with earlier ones")
 a = ap.parse_args()
 xp = np
 if a.gpu:
     import cupy as xp
 os.makedirs(a.out, exist_ok=True)
-stem = os.path.join(a.out, f"ph_L{a.L}_k{a.kappa}_T{a.T}_{a.start}_s{a.seed}")
+stem = os.path.join(a.out, f"ph_L{a.L}_k{a.kappa}_T{a.T}_{a.start}_s{a.seed}{a.tag}")
 P = 16.0; Q = 2*np.pi/P; L = a.L
 k = 2*np.pi*np.fft.fftfreq(L); KXn, KYn = np.meshgrid(k, k, indexing="ij")
 KX, KY = xp.asarray(KXn), xp.asarray(KYn); den = 1 + a.dt*(xp.asarray(ring_op(KXn, KYn, P, 1.0, 10.0)) - a.eps)

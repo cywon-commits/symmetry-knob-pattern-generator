@@ -5,7 +5,7 @@ State: 'intact' (b2 > 0, b1 == 0), 'split' (b1 > 0), 'clean' (no blobs / E < 3).
 For D > 0 (spiral plane ~ xy, <m_z^2> < 0.1) the energy classification is replaced by the Burgers count: winding of
 atan2(m_y, m_x) on circles r = 16, 20 around each blob -> |b| = 2 intact core, 1 split-off dislocation, 0 non-topological
 residue (left after a +/- annihilation).  For D = 0 the plane tilts globally and only the blob energies are used."""
-import json, glob, re, os, sys
+import argparse, json, glob, re, os, sys
 import numpy as np
 from scipy import ndimage
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), ".."))
@@ -30,13 +30,24 @@ def wind(th, cx, cy, r):
     x = np.round(cx + r*np.cos(a)).astype(int) % L; y = np.round(cy + r*np.sin(a)).astype(int) % L
     d = np.diff(np.r_[th[x, y], th[x[0], y[0]]]); return ((d + np.pi) % (2*np.pi) - np.pi).sum()/(2*np.pi)
 
+ap = argparse.ArgumentParser()
+ap.add_argument("--tag", default="", help="analyse only runs whose name suffix after _s<seed> matches this regex exactly ('' = untagged L1 runs)")
+ap.add_argument("--summary", default="L1_summary.json", help="output file name in out/large (never reuse an existing summary name for new data)")
+args = ap.parse_args()
 rows = []
 for f in sorted(glob.glob(os.path.join(OUT, "unw_L*_D*_s*.json"))):
-    L, D, s = re.search(r"unw_L(\d+)_D([\d.e-]+)_s(\d+)", f).groups(); L, D, s = int(L), float(D), int(s)
+    mm = re.search(r"unw_L(\d+)_D([\d.e-]+?)_s(\d+)(.*)\.json$", os.path.basename(f))
+    if not mm or not re.fullmatch(args.tag, mm.group(4)): continue
+    L, D, s = int(mm.group(1)), float(mm.group(2)), int(mm.group(3)); tag = mm.group(4)
     log = json.load(open(f)); t = [r["t"] for r in log]; E = np.array([r["E_ring"] for r in log]); tv = np.array([r["tilt_volume"] for r in log])
     k = np.where(E < 3)[0]; tau = t[k[0]] if len(k) else None
-    bl = blobs(np.load(f[:-5] + ".npy").astype(float)) if E[-1] >= 3 else []
-    m_last = np.load(f[:-5] + ".npy"); mz2 = float((m_last[2].astype(float)**2).mean()); bl = [x for x in bl if x[0] > 1.5]
+    fld = f[:-5] + ".npy"
+    if not os.path.exists(fld):   # transferred float32 copy (docs/migration_prev_env.md)
+        fld = os.path.join(OUT, "fields", os.path.basename(f)[:-5] + ".npz")
+    if not os.path.exists(fld): print("no final field, skipped:", os.path.basename(f)); continue
+    load = (lambda p: np.load(p)["m"]) if fld.endswith(".npz") else np.load
+    bl = blobs(load(fld).astype(float)) if E[-1] >= 3 else []
+    m_last = load(fld); mz2 = float((m_last[2].astype(float)**2).mean()); bl = [x for x in bl if x[0] > 1.5]
     if D > 0 and mz2 < 0.1:   # Burgers count
         nb2 = sum(abs(w) == 2 for _, w in bl); nb1 = sum(abs(w) == 1 for _, w in bl); nb0 = sum(w == 0 for _, w in bl); method = "burgers"
     else:                      # energy only
@@ -47,10 +58,10 @@ for f in sorted(glob.glob(os.path.join(OUT, "unw_L*_D*_s*.json"))):
     else: state = "intact"
     # split time: first t where E_ring is within 0.5 of its final plateau (meaningful only if state != intact)
     t_plat = t[int(np.argmax(np.abs(E - E[-1]) < 0.5))]
-    rows.append(dict(L=L, D=D, seed=s, t_last=t[-1], tau=tau, E_last=float(E[-1]), tilt_max=float(tv.max()), tilt_last=float(tv[-1]),
+    rows.append(dict(L=L, D=D, seed=s, tag=tag, t_last=t[-1], tau=tau, E_last=float(E[-1]), tilt_max=float(tv.max()), tilt_last=float(tv[-1]),
                      n_b2=int(nb2), n_b1=int(nb1), n_b0=int(nb0), method=method, mz2_last=mz2, blobs=bl[:10], state=state, t_plateau=t_plat, done=os.path.exists(f[:-5] + ".done")))
-rows.sort(key=lambda r: (r["D"], r["L"], r["seed"]))
-print(f"{'L':<5}{'D':<8}{'s':<3}{'t_last':<9}{'tau':<8}{'E_last':<8}{'n_b2':<5}{'n_b1':<5}{'n_b0':<5}{'state':<9}{'t_plat':<8}{'tilt_max':<9}done")
+rows.sort(key=lambda r: (r["tag"], r["D"], r["L"], r["seed"]))
+print(f"{'tag':<14}{'L':<5}{'D':<8}{'s':<3}{'t_last':<9}{'tau':<8}{'E_last':<8}{'n_b2':<5}{'n_b1':<5}{'n_b0':<5}{'state':<9}{'t_plat':<8}{'tilt_max':<9}done")
 for r in rows:
-    print(f"{r['L']:<5}{r['D']:<8}{r['seed']:<3}{r['t_last']:<9}{str(r['tau']):<8}{r['E_last']:<8.2f}{r['n_b2']:<5}{r['n_b1']:<5}{r['n_b0']:<5}{r['state']:<9}{r['t_plateau']:<8}{r['tilt_max']:<9.0f}{r['done']}")
-json.dump(rows, open(os.path.join(OUT, "L1_summary.json"), "w"), indent=1)
+    print(f"{r['tag']:<14}{r['L']:<5}{r['D']:<8}{r['seed']:<3}{r['t_last']:<9}{str(r['tau']):<8}{r['E_last']:<8.2f}{r['n_b2']:<5}{r['n_b1']:<5}{r['n_b0']:<5}{r['state']:<9}{r['t_plateau']:<8}{r['tilt_max']:<9.0f}{r['done']}")
+json.dump(rows, open(os.path.join(OUT, args.summary), "w"), indent=1)

@@ -4,6 +4,10 @@
 앞선 의뢰서 `docs/handoff_large.md`와 그 보고 `docs/results_large.md`에 이어지는 작업이다. 배경과 규칙(커밋 작성자, 서명 두 줄, `out/large/`에만 쓰기, 큰 `.npy`는 커밋하지 않기)은 앞선 의뢰서 1절과 같다.
 연구 문서에는 2.18절로 반영되어 있다: https://claude.ai/artifact/9iiqg58WG4vRj2S18ydRXV
 
+> **2026-12-07 추가: 계산 환경을 옮긴다.** 새 기계에서는 `docs/new_env_setup.md`를 먼저 읽고 `code/large/run_handoff2.py`로 돌린다. 이 실행기는 아래 명령을 모두 담고 있다. 이전 기계의 정리는 `docs/migration_prev_env.md`에 있다.
+> - 아래 명령에는 꼬리표 `--tag _h2`가 추가되었다. 원래 명령으로는 3절 일부와 1절 일부가 앞선 실행과 이름이 겹쳐서, "이미 끝남"으로 건너뛰었을 것이다.
+> - 분석 스크립트는 `--summary <새 이름>`으로 돌린다. 이름을 주지 않으면 기존 요약이 덮어써진다.
+
 ## 0. 이번에 스크립트에 추가한 옵션 (기존 동작은 그대로)
 
 - `large_phase.py`
@@ -21,7 +25,7 @@
 
 **실행.**
 ```
-python large_phase.py --L <L> --kappa 0 --T <T> --seed <s> --start <stripes|quench> --eq 400000 --meas 800000 --every 4000 --eevery 100
+python large_phase.py --L <L> --kappa 0 --T <T> --seed <s> --start <stripes|quench> --eq 400000 --meas 800000 --every 4000 --eevery 100 --tag _h2
 ```
 - L ∈ {256, 512}. 자원이 되면 1024도 돌린다.
 - T ∈ {0.474, 0.475, 0.476, 0.477, 0.478, 0.479, 0.480}.
@@ -41,7 +45,7 @@ python large_phase.py --L <L> --kappa 0 --T <T> --seed <s> --start <stripes|quen
 
 **배경.** 결과 보고의 상그림 점은 대부분 seed 0 하나다. 전이 온도에 오차 막대를 붙이려면 반복이 필요하다.
 
-**실행.** κ ∈ {0.1, 0.2, 0.3}에서 다음 온도들을 L = 256과 512, seed 1과 2로 다시 돌린다(기존 설정, stripes 시작).
+**실행.** κ ∈ {0.1, 0.2, 0.3}에서 다음 온도들을 L = 256과 512, seed 1과 2로 다시 돌린다(기존 설정 `--eq 200000 --meas 200000 --every 2000`, stripes 시작, `--tag _h2`).
 - η₂ = 1/4 통과 근처 3점: κ = 0.1은 {0.61, 0.617, 0.625}, κ = 0.2는 {0.785, 0.791, 0.80}, κ = 0.3은 {0.965, 0.971, 0.98}.
 - 위치 질서 소실 근처 2점: κ = 0.1은 {0.52, 0.567}, κ = 0.2는 {0.72, 0.75}, κ = 0.3은 {0.846, 0.908}.
 
@@ -53,7 +57,7 @@ python large_phase.py --L <L> --kappa 0 --T <T> --seed <s> --start <stripes|quen
 
 **실행.**
 ```
-python large_phase.py --L <L> --kappa <k> --T <T> --seed <s> --start <stripes|stripes_mixed> --eq 800000 --meas 400000 --every 2000
+python large_phase.py --L <L> --kappa <k> --T <T> --seed <s> --start <stripes|stripes_mixed> --eq 800000 --meas 400000 --every 2000 --tag _h2
 ```
 - κ = 0.1: T ∈ {0.33, 0.34, 0.345, 0.35, 0.355, 0.36}.
 - κ = 0.2: T ∈ {0.078, 0.082, 0.084, 0.086, 0.088, 0.092}.
@@ -74,7 +78,7 @@ python large_phase.py --L <L> --kappa <k> --T <T> --seed <s> --start <stripes|st
 
 **실행.**
 ```
-python large_unwind.py --L <L> --D <D> --seed <s> --tmax 2000000 --chunk 10000 --plateau 200000
+python large_unwind.py --L <L> --D <D> --seed <s> --tmax 2000000 --chunk 10000 --plateau 200000 --tag _h2
 ```
 - L ∈ {224, 256, 320, 384}, D ∈ {0.0011, 0.0012, 0.0013, 0.0014}, seed ∈ {0, 1, 2}.
 
@@ -84,12 +88,12 @@ python large_unwind.py --L <L> --D <D> --seed <s> --tmax 2000000 --chunk 10000 -
 
 **배경.** 등방 S²(D = 0)에서는 b = 1 두 개(합쳐서 b = 2)가 위상적으로 보호되지 않는다. 그런데도 모든 L에서 b = 1 여덟 개가 2×10⁶단계 동안 그대로였다. 줄무늬 고정 때문에 T = 0에서 멈춘 것이라면, 작은 온도 잡음에서 풀려야 한다.
 
-**실행.** 1단계 결과의 D = 0 최종 장(`out/large/unw_L{L}_D0.0_s{s}.npy`, 로컬에 남아 있어야 한다. 없으면 `--plateau 200000`으로 다시 만든다)에서 시작한다.
+**실행.** 1단계 결과의 D = 0 최종 장(`out/large/unw_L{L}_D0.0_s{s}.npy`. 새 기계에서는 이전 기계가 올린 `out/large/fields/unw_L{L}_D0.0_s{s}.npz`. 둘 다 없으면 `run_handoff2.py`가 `_regen` 이름으로 다시 만든다)에서 시작한다.
 ```
 # 잡음
-python large_unwind.py --L <L> --D 0.0 --seed <s> --init ../../out/large/unw_L<L>_D0.0_s<s>.npy --T <T> --tag _T<T> --tmax 500000 --chunk 10000
+python large_unwind.py --L <L> --D 0.0 --seed <s> --init ../../out/large/unw_L<L>_D0.0_s<s>.npy --T <T> --tag _h2_T<T> --tmax 500000 --chunk 10000
 # 같은 장을 T = 0으로 식혀 결함 세기
-python large_unwind.py --L <L> --D 0.0 --seed <s> --init ../../out/large/unw_L<L>_D0.0_s<s>_T<T>.npy --T 0 --tag _T<T>_q --tmax 20000 --chunk 10000
+python large_unwind.py --L <L> --D 0.0 --seed <s> --init ../../out/large/unw_L<L>_D0.0_s<s>_h2_T<T>.npy --T 0 --tag _h2_T<T>_q --tmax 20000 --chunk 10000
 ```
 - L ∈ {224, 320}, seed ∈ {0, 1}, T ∈ {0.0005, 0.001, 0.002, 0.005}.
 - 대조군으로 D = 0.002의 온전한 b = 2 상태(`unw_L<L>_D0.002_s<s>.npy`)에도 같은 T를 건다. 이 상태는 토러스 클래스라 위상적으로 보호되어야 한다.
