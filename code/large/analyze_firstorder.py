@@ -20,11 +20,12 @@ for f in sorted(glob.glob(os.path.join(OUT, f"ph_L*_k0.0_T*_s*{a.tag}.json"))):
 
 def smooth_hist(E, lo, hi, bins):
     h, edges = np.histogram(E, bins=bins, range=(lo, hi), density=True)
-    k = np.array([1, 2, 3, 2, 1], float); k /= k.sum(); hs = np.convolve(h, k, mode="same")
+    from scipy.ndimage import gaussian_filter1d
+    hs = gaussian_filter1d(h, 2.0, mode="constant")   # ~2-bin smoothing; raise --bins for long series
     return hs, 0.5*(edges[1:] + edges[:-1])
 
 def bimodality(hs):
-    pk = [i for i in range(1, len(hs) - 1) if hs[i] >= hs[i-1] and hs[i] > hs[i+1] and hs[i] > 0.05*hs.max()]
+    pk = [i for i in range(1, len(hs) - 1) if hs[i] >= hs[i-1] and hs[i] > hs[i+1] and hs[i] > 0.2*hs.max()]
     if len(pk) < 2: return dict(n_peaks=len(pk), dip=None)
     i, j = sorted(sorted(pk, key=lambda p: -hs[p])[:2]); valley = hs[i:j+1].min()
     return dict(n_peaks=len(pk), dip=float(1 - valley/min(hs[i], hs[j])), peaks=[int(i), int(j)])
