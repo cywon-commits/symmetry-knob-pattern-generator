@@ -1,0 +1,41 @@
+{
+ "host": "DESKTOP-1O1R4H6",
+ "platform": "Windows-11-10.0.26300-SP0",
+ "processor": "Intel64 Family 6 Model 85 Stepping 4, GenuineIntel",
+ "cpu_count": 16,
+ "python": "3.14.3",
+ "numpy": "2.5.5",
+ "gpu": true,
+ "omp": "1",
+ "rows": [
+  {
+   "L": 128,
+   "unwind_s_per_1k": 0.8269177108514505,
+   "phase_s_per_1k": 0.5194867243532274
+  },
+  {
+   "L": 256,
+   "unwind_s_per_1k": 0.828258196512858,
+   "phase_s_per_1k": 1.1580705642700195
+  },
+  {
+   "L": 512,
+   "unwind_s_per_1k": 1.20849609375,
+   "phase_s_per_1k": 0.863802433013916
+  },
+  {
+   "L": 1024,
+   "unwind_s_per_1k": 3.6656856536865234,
+   "phase_s_per_1k": 2.9364466667175293
+  }
+ ],
+ "gpu_name": "NVIDIA GeForce RTX 2080 Ti",
+ "cupy": "14.2.0",
+ "handoff2_single_process_hours": {
+  "fo (L256,512 x7T x2 starts, 1.2e6)": 9.435407320658365,
+  "ti (L128-512 x12 T x2 starts x2 seeds, 1.2e6)": 40.661755546194605,
+  "seeds (L256,512 x15 x2 seeds, 4e5)": 6.739576657613119,
+  "frozen (L224,320 x2 seeds x2 D x4 T, 5.2e5)": 4.707165470829716,
+  "split (L224-384 x4 D x3 seeds, ~3e5 to plateau)": 4.073508580525717
+ }
+}

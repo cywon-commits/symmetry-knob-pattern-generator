@@ -1,0 +1,34 @@
+{
+ "host": "DESKTOP-1O1R4H6",
+ "platform": "Windows-11-10.0.26300-SP0",
+ "processor": "Intel64 Family 6 Model 85 Stepping 4, GenuineIntel",
+ "cpu_count": 16,
+ "python": "3.14.3",
+ "numpy": "2.5.5",
+ "gpu": false,
+ "omp": "1",
+ "rows": [
+  {
+   "L": 128,
+   "unwind_s_per_1k": 1.6786055486710345,
+   "phase_s_per_1k": 1.4095110971419538
+  },
+  {
+   "L": 256,
+   "unwind_s_per_1k": 7.361030578613281,
+   "phase_s_per_1k": 10.599803924560547
+  },
+  {
+   "L": 512,
+   "unwind_s_per_1k": 34.030985832214355,
+   "phase_s_per_1k": 43.036437034606934
+  }
+ ],
+ "handoff2_single_process_hours": {
+  "fo (L256,512 x7T x2 starts, 1.2e6)": 250.30245780944824,
+  "ti (L128-512 x12 T x2 starts x2 seeds, 1.2e6)": 880.7320329009509,
+  "seeds (L256,512 x15 x2 seeds, 4e5)": 178.7874698638916,
+  "frozen (L224,320 x2 seeds x2 D x4 T, 5.2e5)": 95.66154903835721,
+  "split (L224-384 x4 D x3 seeds, ~3e5 to plateau)": 82.78403282165527
+ }
+}
