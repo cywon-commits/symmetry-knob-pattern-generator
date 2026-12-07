@@ -19,8 +19,9 @@ ap = argparse.ArgumentParser()
 for k, ty, dv in (("L", int, 256), ("kappa", float, 0.0), ("T", float, 0.01), ("seed", int, 0), ("eps", float, 0.5),
                   ("eq", int, 200000), ("meas", int, 200000), ("every", int, 2000), ("dt", float, 0.4)):
     ap.add_argument("--" + k, type=ty, default=dv)
-ap.add_argument("--start", default="stripes", choices=("stripes", "quench")); ap.add_argument("--out", default="../../out/large")
+ap.add_argument("--start", default="stripes", choices=("stripes", "stripes_mixed", "quench")); ap.add_argument("--out", default="../../out/large")
 ap.add_argument("--gpu", action="store_true")
+ap.add_argument("--eevery", type=int, default=0, help="record the energy per site every EEVERY steps during measurement (0 = off); stored as E_series")
 ap.add_argument("--ckpt", type=int, default=10000, help="checkpoint interval (steps); restart resumes from <stem>_ckpt.npz")
 a = ap.parse_args()
 xp = np
@@ -31,11 +32,23 @@ stem = os.path.join(a.out, f"ph_L{a.L}_k{a.kappa}_T{a.T}_{a.start}_s{a.seed}")
 P = 16.0; Q = 2*np.pi/P; L = a.L
 k = 2*np.pi*np.fft.fftfreq(L); KXn, KYn = np.meshgrid(k, k, indexing="ij")
 KX, KY = xp.asarray(KXn), xp.asarray(KYn); den = 1 + a.dt*(xp.asarray(ring_op(KXn, KYn, P, 1.0, 10.0)) - a.eps)
+Lfull = xp.asarray(ring_op(KXn, KYn, P, 1.0, 10.0))
+def energy_per_site(psi):
+    """F/L^2 = < 1/2 psi* L psi - eps/2 |psi|^2 - kappa/2 (a^2 - b^2) + 1/4 |psi|^4 >"""
+    Fk = xp.fft.fft2(psi)
+    e_grad = 0.5*float((Lfull*xp.abs(Fk)**2).sum())/L**4
+    a2, b2 = psi.real**2, psi.imag**2
+    return e_grad + float((-a.eps/2*(a2 + b2) - a.kappa/2*(a2 - b2) + 0.25*(a2 + b2)**2).mean())
 rng = xp.random.default_rng(a.seed) if a.gpu else np.random.default_rng(a.seed)
 ygrid = xp.asarray(np.broadcast_to(np.arange(L)[None, :], (L, L)).astype(float))
-if a.start == "stripes":
+if a.start in ("stripes", "stripes_mixed"):
     A0, B0 = np.sqrt(a.eps + 2*a.kappa), np.sqrt(max(a.eps - 2*a.kappa, 1e-4))
-    psi = A0*xp.cos(Q*ygrid) + 1j*B0*xp.sin(Q*ygrid)
+    if a.start == "stripes":
+        chi_sign = 1.0
+    else:   # stripes along x with random chirality domains (smoothed noise, correlation ~ 2P): T_I approached from the disordered-chirality side
+        from scipy.ndimage import gaussian_filter
+        chi_sign = xp.asarray(np.sign(gaussian_filter(np.random.default_rng(10_000 + a.seed).standard_normal((L, L)), 2*P, mode="wrap")))
+    psi = A0*xp.cos(Q*ygrid) + 1j*B0*chi_sign*xp.sin(Q*ygrid)
 else:
     psi = 0.01*(rng.standard_normal((L, L)) + 1j*rng.standard_normal((L, L)))
 amp = np.sqrt(2*a.T*a.dt)
@@ -92,14 +105,18 @@ def checkpoint(it):
              rng=json.dumps(rng.bit_generator.state if not a.gpu else {}))
     os.replace(tmp, ck)
 
+E_series = []
+if os.path.exists(stem + ".json"):
+    E_series = [e for e in json.load(open(stem + ".json")).get("E_series", []) if e[0] <= it0]
 for it in range(it0 + 1, a.eq + a.meas + 1):
     r = psi + a.dt*(a.kappa*xp.conj(psi) - xp.abs(psi)**2*psi) + amp*(rng.standard_normal((L, L)) + 1j*rng.standard_normal((L, L)))
     psi = xp.fft.ifft2(xp.fft.fft2(r)/den)
+    if a.eevery and it > a.eq and it % a.eevery == 0: E_series.append((it, energy_per_site(psi)))
     if it > a.eq and it % a.every == 0:
-        row = measure(psi); row["t"] = it; log.append(row)
-        json.dump(dict(args=vars(a), rows=log), open(stem + ".json.tmp", "w")); os.replace(stem + ".json.tmp", stem + ".json")
+        row = measure(psi); row["t"] = it; row["E"] = energy_per_site(psi); log.append(row)
+        json.dump(dict(args=vars(a), rows=log, E_series=E_series), open(stem + ".json.tmp", "w")); os.replace(stem + ".json.tmp", stem + ".json")
         np.save(stem + ".npy", np.asarray(psi.get() if a.gpu else psi, dtype=np.complex64))
         print(it, {k: (round(v, 3) if isinstance(v, float) else v) for k, v in row.items() if k not in ("G1", "G2")}, f"wall={time.time()-t0:.0f}s", flush=True)
     if it % a.ckpt == 0 or (it > a.eq and it % a.every == 0): checkpoint(it)
-json.dump(dict(args=vars(a), rows=log, done=True), open(stem + ".json", "w"))
+json.dump(dict(args=vars(a), rows=log, E_series=E_series, done=True), open(stem + ".json", "w"))
 if os.path.exists(ck): os.remove(ck)

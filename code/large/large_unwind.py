@@ -16,12 +16,15 @@ ap.add_argument("--out", default="../../out/large"); ap.add_argument("--gpu", ac
 ap.add_argument("--stop_E", type=float, default=3.0)
 ap.add_argument("--plateau", type=int, default=0, help="stop if |E_ring change| < plateau_dE over the last PLATEAU steps (0 = off)")
 ap.add_argument("--plateau_dE", type=float, default=0.1)
+ap.add_argument("--T", type=float, default=0.0, help="Langevin noise temperature (per component, before normalisation)")
+ap.add_argument("--init", default="", help="start from this saved field (.npy, shape (3,L,L)) instead of the b = 2 quadrupole")
+ap.add_argument("--tag", default="", help="suffix for output names, e.g. _T0.002_from_frozen")
 a = ap.parse_args()
 xp = np
 if a.gpu:
     import cupy as xp
 os.makedirs(a.out, exist_ok=True)
-stem = os.path.join(a.out, f"unw_L{a.L}_D{a.D}_s{a.seed}")
+stem = os.path.join(a.out, f"unw_L{a.L}_D{a.D}_s{a.seed}{a.tag}")
 P, K, CAP = 16.0, 0.19, 10.0
 L = a.L
 kx = 2*np.pi*np.fft.fftfreq(L); ky = 2*np.pi*np.fft.rfftfreq(L)
@@ -37,15 +40,17 @@ def energy(m):
 if os.path.exists(stem + ".npy"):
     m = xp.asarray(np.load(stem + ".npy")); log = json.load(open(stem + ".json")); t = log[-1]["t"]
 else:
-    m = xp.asarray(init(L, 2, seed=a.seed)); log = []; t = 0
+    m = xp.asarray(np.load(a.init).astype(np.float64) if a.init else init(L, 2, seed=a.seed)); log = []; t = 0
 def frozen(log):
     if not a.plateau or not log or log[-1]["t"] < a.plateau: return False
     old = [r for r in log if r["t"] <= log[-1]["t"] - a.plateau]
     return bool(old) and abs(log[-1]["E_ring"] - old[-1]["E_ring"]) < a.plateau_dE
 t0 = time.time()
+noise_rng = (xp.random.default_rng(1000 + a.seed) if a.gpu else np.random.default_rng(1000 + a.seed))
 if log and (log[-1]["E_ring"] < a.stop_E or frozen(log)): t = a.tmax   # already finished
 while t < a.tmax:
     for _ in range(a.chunk):
+        if a.T > 0: m = m + np.sqrt(2*a.T*a.dt)*noise_rng.standard_normal(m.shape)
         F = xp.fft.rfft2(m, axes=(-2, -1))
         m = xp.stack([xp.fft.irfft2(F[0]/den, s=(L, L)), xp.fft.irfft2(F[1]/den, s=(L, L)), xp.fft.irfft2(F[2]/denz, s=(L, L))])
         m /= xp.sqrt((m*m).sum(0))
