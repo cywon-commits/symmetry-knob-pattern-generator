@@ -19,6 +19,7 @@ ap.add_argument("--plateau_dE", type=float, default=0.1)
 ap.add_argument("--T", type=float, default=0.0, help="Langevin noise temperature (per component, before normalisation)")
 ap.add_argument("--init", default="", help="start from this saved field (.npy, or .npz with key m; shape (3,L,L)) instead of the b = 2 quadrupole")
 ap.add_argument("--tag", default="", help="suffix for output names, e.g. _T0.002_from_frozen")
+ap.add_argument("--snap", type=int, default=0, help="save the field every SNAP steps as <stem>_snap<t>.npz (float16, key m); 0 = off")
 a = ap.parse_args()
 xp = np
 if a.gpu:
@@ -63,6 +64,7 @@ while t < a.tmax:
     log.append(dict(t=t, E_ring=E, E_aniso=float(a.D*mz2.sum()), mz2_mean=float(mz2.mean()),
                     tilt_volume=float(mz2.sum()), area_tilt=float((mz2 > 0.1).mean()), wall=time.time() - t0))
     np.save(stem + ".npy", np.asarray(m.get() if a.gpu else m, dtype=np.float32)); json.dump(log, open(stem + ".json", "w"), indent=0)
+    if a.snap and t % a.snap == 0: np.savez_compressed(f"{stem}_snap{t}.npz", m=np.asarray(m.get() if a.gpu else m, dtype=np.float16))
     print(f"t={t} E={E:.2f} mz2={log[-1]['mz2_mean']:.3f}", flush=True)
     if E < a.stop_E: break
     if frozen(log): print(f"plateau: |dE| < {a.plateau_dE} over {a.plateau} steps, stop", flush=True); break

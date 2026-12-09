@@ -10,3 +10,4 @@ out/large/*.done
 out/large/logs/
 out/large/*_ckpt*.npz
 out/large/*.json.tmp
+out/large/*_snap*.npz
