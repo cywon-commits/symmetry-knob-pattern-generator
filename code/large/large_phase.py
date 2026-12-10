@@ -102,15 +102,24 @@ if os.path.exists(stem + ".json") and json.load(open(stem + ".json")).get("done"
 if os.path.exists(ck):   # resume: field, step, RNG state, measurement log
     z = np.load(ck, allow_pickle=False); psi = xp.asarray(z["psi"]); it0 = int(z["it"])
     if not a.gpu: rng.bit_generator.state = json.loads(str(z["rng"]))
+    z.close()   # Windows: an open npz cannot be replaced by the next checkpoint
     log = json.load(open(stem + ".json"))["rows"] if os.path.exists(stem + ".json") else []
     log = [r for r in log if r["t"] <= it0]
     print(f"resume from it={it0}, {len(log)} rows", flush=True)
+
+def replace(src, dst):
+    """os.replace that retries for up to ~20 s: on Windows a virus scanner or indexer can hold a freshly written file
+    for a moment, and os.replace then fails with PermissionError."""
+    for _ in range(40):
+        try: return os.replace(src, dst)
+        except PermissionError: time.sleep(0.5)
+    os.replace(src, dst)
 
 def checkpoint(it):
     tmp = stem + "_ckpt.tmp.npz"
     np.savez(tmp, psi=np.asarray(psi.get() if a.gpu else psi, dtype=np.complex128), it=it,
              rng=json.dumps(rng.bit_generator.state if not a.gpu else {}))
-    os.replace(tmp, ck)
+    replace(tmp, ck)
 
 E_series = []
 if os.path.exists(stem + ".json"):
@@ -121,7 +130,7 @@ for it in range(it0 + 1, a.eq + a.meas + 1):
     if a.eevery and it > a.eq and it % a.eevery == 0: E_series.append((it, energy_per_site(psi)))
     if it > a.eq and it % a.every == 0:
         row = measure(psi); row["t"] = it; row["E"] = energy_per_site(psi); log.append(row)
-        json.dump(dict(args=vars(a), rows=log, E_series=E_series), open(stem + ".json.tmp", "w")); os.replace(stem + ".json.tmp", stem + ".json")
+        json.dump(dict(args=vars(a), rows=log, E_series=E_series), open(stem + ".json.tmp", "w")); replace(stem + ".json.tmp", stem + ".json")
         np.save(stem + ".npy", np.asarray(psi.get() if a.gpu else psi, dtype=np.complex64))
         print(it, {k: (round(v, 3) if isinstance(v, float) else v) for k, v in row.items() if k not in ("G1", "G2")}, f"wall={time.time()-t0:.0f}s", flush=True)
     if it % a.ckpt == 0 or (it > a.eq and it % a.every == 0): checkpoint(it)
