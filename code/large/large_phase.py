@@ -86,7 +86,13 @@ def measure(psi):
     jx, jy = gaussian_filter(JxN, P/2, mode="wrap"), gaussian_filter(JyN, P/2, mode="wrap")
     phiJ = np.arctan2(jy, jx); u1 = np.exp(1j*phiJ)
     rb, g2 = radial(u2); _, g1 = radial(u1)
-    return dict(m_chi=float(JyN.mean()/np.abs(np.hypot(JxN, JyN)).mean()), S_q=float(to(pw[peak].sum()/pw[ring].sum())),
+    # rotation-invariant companions of m_chi and S_q (those two only see stripes whose wavevector is along y):
+    # both components of the mean current, and the strongest +-k pair on the Fourier ring with its direction (mod pi)
+    Jabs = float(np.hypot(JxN, JyN).mean()); pr = xp.where(ring, pw, 0.0); im = int(pr.argmax())
+    kxm, kym = float(KX.ravel()[im]), float(KY.ravel()[im])
+    inv = dict(m_chi_x=float(JxN.mean()/Jabs), m_chi_abs=float(np.hypot(JxN.mean(), JyN.mean())/Jabs),
+               S_q_max=float(to(2*pr.ravel()[im]/pr.sum())), q_angle=float(np.arctan2(kym, kxm) % np.pi))
+    return dict(**inv, m_chi=float(JyN.mean()/np.abs(np.hypot(JxN, JyN)).mean()), S_q=float(to(pw[peak].sum()/pw[ring].sum())),
                 n_half=ndisc(aN), n_one=winding_count(phiJ, int(P//4)), eta2=eta(rb, g2), eta1=eta(rb, g1),
                 G2=g2[::4].tolist(), G1=g1[::4].tolist())
 
