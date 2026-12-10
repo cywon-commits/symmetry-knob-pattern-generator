@@ -39,6 +39,11 @@ def r3(x): return round(x, 4)
 # ---------------------------------------------------------------- section 0.1: fields that turned (handoff 2, section 2 runs)
 def jobs_orient():
     pts = [(512, 0.1, 0.567, 1), (512, 0.1, 0.567, 2), (256, 0.2, 0.75, 1), (256, 0.3, 0.908, 1)]
+    # second batch: L = 512 handoff-2 points whose final field has S_q_max well above S_q (tilted stripes), plus the
+    # neighbouring higher T, to locate where S_q_max (time average) drops (same seed on GPU reproduces the h2 trajectory)
+    pts += [(512, 0.1, T, s) for T in (0.61, 0.617) for s in (1, 2)]
+    pts += [(512, 0.2, T, s) for T in (0.72, 0.75, 0.785, 0.791) for s in (1, 2)]
+    pts += [(512, 0.3, 0.846, 1)] + [(512, 0.3, T, s) for T in (0.908, 0.965) for s in (1, 2)]
     return [phase(L, k, T, "stripes", s, 200000, 200000, 2000, tag="_h3_re") for L, k, T, s in pts]
 
 # ---------------------------------------------------------------- section 1
