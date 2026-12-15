@@ -8,11 +8,14 @@ import argparse, glob, json, os, re
 import numpy as np
 OUT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "../../out/large")
 ap = argparse.ArgumentParser(); ap.add_argument("--bins", type=int, default=80); ap.add_argument("--tag", default="_h2")
-ap.add_argument("--summary", default="L1fo_v2_summary.json"); a = ap.parse_args()
+ap.add_argument("--summary", default="L1fo_v2_summary.json")
+ap.add_argument("--kappa", type=float, default=0.0, help="kappa of the runs (handoff 3 section 1: 0.02-0.08)")
+ap.add_argument("--fig", default="fo_PE.png", help="figure name in out/large; use a new name for new data"); a = ap.parse_args()
+KS = str(a.kappa)   # as in the file names: k0.0, k0.02, ...
 
 runs = []
-for f in sorted(glob.glob(os.path.join(OUT, f"ph_L*_k0.0_T*_s*{a.tag}.json"))):
-    m = re.search(rf"ph_L(\d+)_k0\.0_T([\d.]+)_(stripes|quench)_s(\d+){re.escape(a.tag)}\.json$", f)
+for f in sorted(glob.glob(os.path.join(OUT, f"ph_L*_k{KS}_T*_s*{a.tag}.json"))):
+    m = re.search(rf"ph_L(\d+)_k{re.escape(KS)}_T([\d.]+)_(stripes|quench)_s(\d+){re.escape(a.tag)}\.json$", f)
     if not m: continue
     d = json.load(open(f)); E = np.array([e[1] for e in d.get("E_series", [])])
     if len(E) < 20: continue
@@ -61,7 +64,7 @@ try:
     Ls = sorted({r["L"] for r in rows}); fig, axs = plt.subplots(1, len(Ls), figsize=(5*len(Ls), 3.6), squeeze=False)
     for ax, L in zip(axs[0], Ls):
         for r in [r for r in rows if r["L"] == L]: ax.plot(r["hist_x"], r["hist"], label=f"T={r['T']}")
-        ax.set_title(f"L = {L}"); ax.set_xlabel("E per site"); ax.set_ylabel("P(E)"); ax.legend(fontsize=7)
-    fig.tight_layout(); fig.savefig(os.path.join(OUT, "fo_PE.png"), dpi=130)
+        ax.set_title(f"kappa = {a.kappa}, L = {L}"); ax.set_xlabel("E per site"); ax.set_ylabel("P(E)"); ax.legend(fontsize=7)
+    fig.tight_layout(); fig.savefig(os.path.join(OUT, a.fig), dpi=130)
 except Exception as e:
     print("figure skipped:", e)
