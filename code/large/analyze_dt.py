@@ -10,7 +10,9 @@ import argparse, json, os, sys
 import numpy as np
 HERE = os.path.dirname(os.path.abspath(__file__)); CODE = os.path.join(HERE, ".."); OUT = os.path.join(HERE, "../../out/large")
 ap = argparse.ArgumentParser(); ap.add_argument("--L", type=int, default=256); ap.add_argument("--dts", default="0.4,0.2,0.1")
-ap.add_argument("--summary", default="dt_hartree_v3_summary.json"); a = ap.parse_args()
+ap.add_argument("--summary", default="dt_hartree_v3_summary.json")
+ap.add_argument("--fo", default="0.4=L1fo_v2_summary.json,0.2=fo_dt0.2_v3_summary.json,0.1=fo_dt0.1_v3_summary.json",
+                help="dt=analyze_firstorder summary pairs (out/large) with the measured energies"); a = ap.parse_args()
 
 sys.path.insert(0, CODE)
 src = open(os.path.join(CODE, "hartree_c.py"), encoding="utf-8").read()
@@ -41,7 +43,7 @@ def branches(fn, L):
     return {r["T"]: r["E_mean"] for r in json.load(open(p))["per_LT"] if r["L"] == L}
 
 cmp = []
-for dt, fn in (("0.4", "L1fo_v2_summary.json"), ("0.2", "fo_dt0.2_v3_summary.json"), ("0.1", "fo_dt0.1_v3_summary.json")):
+for dt, fn in (p.split("=", 1) for p in a.fo.split(",")):
     for T, E in sorted(branches(fn, a.L).items()):
         if dt not in res: continue
         eo, ed = interp(float(dt), T, "E_ord"), interp(float(dt), T, "E_dis")
