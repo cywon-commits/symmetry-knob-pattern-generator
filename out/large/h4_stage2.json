@@ -1,0 +1,4 @@
+{
+  "_note": "2026-12-18 handoff-watch: k03 stage 1 (L23_k03_v4_summary.json, fo_k0.03_v4_summary.json). L=512: m_par, S_q_max, eta2, n_half all jump between T=0.480 and 0.485; L=256: m_par falls 0.480-0.490, eta2 passes 1/4 between 0.485 and 0.490. One window 0.479-0.489 at 0.002 spacing (with the existing 0.485) covers both. kcond to be chosen after k03fine.",
+  "k03fine": {"0.03": [0.479, 0.481, 0.483, 0.487, 0.489]}
+}
