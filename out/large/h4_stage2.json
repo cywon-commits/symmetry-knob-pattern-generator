@@ -14,11 +14,27 @@
   "0.025": [
    0.47,
    0.475,
+   0.477,
+   0.479,
    0.48,
+   0.481,
+   0.483,
    0.485,
+   0.487,
    0.49,
    0.495,
    0.5
   ]
- }
+ },
+ "_note_kcondfine": "2026-12-19 handoff-watch: kcond kappa 0.025 stage 1 (L23_k025_v4_summary.json, fo_k0.025_v4_summary.json). Both L: m_par, S_q_max, eta2, n_half jump together between T=0.480 and 0.485 (L=512 m_par 0.37-0.41 -> 0.02, eta2 0.01-0.03 -> 1.37); <E> jumps 0.0072 over 0.480->0.485 (L=512) vs ~0.0025 per 0.005 elsewhere. Stage 2 of kcond: 0.002-spaced points 0.477-0.487 appended to kcond (same pattern as k03fine).",
+ "_note_dt05fine": "2026-12-19 handoff-watch: dt05 14/16 done (0.47 still running; L23_dt0.05part_v4_summary.json, fo_dt0.05part_v4_summary.json). Both starts ordered at T<=0.43 (m_par 0.34, eta2 0.02), disordered at T>=0.44 (eta2 2.9); <E> jumps 0.0165 between 0.43 and 0.44 vs ~0.009 per 0.01 elsewhere. dt05fine: 7 points 0.429-0.441 at 0.002 spacing. Transition above 0.40 -> dt05low not needed.",
+ "dt05fine": [
+  0.429,
+  0.431,
+  0.433,
+  0.435,
+  0.437,
+  0.439,
+  0.441
+ ]
 }

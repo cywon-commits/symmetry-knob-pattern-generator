@@ -88,7 +88,11 @@ def main():
             with lock:
                 j = pick()
                 if j is not None: running.add(stem(j))
-            if j is None: return
+                busy = bool(running)
+            if j is None:
+                # stage-2 runs may be added to h4_stage2.json while others still run: wait instead of exiting
+                if busy: time.sleep(120); continue
+                return
             ok = execute(j, a.gpu, dev)
             with lock:
                 running.discard(stem(j))
