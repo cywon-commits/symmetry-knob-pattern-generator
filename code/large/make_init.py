@@ -1,0 +1,45 @@
+"""Initial fields for handoff 5 (saved as .npz, key m, float32, shape (3, L, L); pass to large_unwind.py --init).
+Helix theta = Q x (P = 16) with b = 1 dislocations at chosen places; the phase is summed over periodic images.
+  pair: a bound b = 2 core = two same-sign b = 1 dislocations d apart along the stripes (y), and the opposite pair L/2 away in x.
+        python make_init.py pair --L 256 --d 12 --out ../../out/large/init
+  gas:  segregated gas: n '+' dislocations at random places in the left half, n '-' in the right half (min distance dmin
+        between any two, and from the two boundaries between the halves).  Opposite signs are at least 2*dmin apart.
+        python make_init.py gas --L 384 --n 12 --seed 0 --out ../../out/large/init
+The core list is written next to the field as <name>.json."""
+import argparse, json, os
+import numpy as np
+P = 16.0; Q = 2*np.pi/P
+
+def field(L, cores, seed=0, M=3):
+    x, y = np.meshgrid(np.arange(L, dtype=float), np.arange(L, dtype=float), indexing="ij"); th = Q*x
+    for X, Y, s in cores:
+        for i in range(-M, M + 1):
+            for j in range(-M, M + 1): th += s*np.arctan2(y - Y - j*L, x - X - i*L)
+    m = np.zeros((3, L, L)); m[0] = np.cos(th); m[1] = np.sin(th)
+    m += 1e-3*np.random.default_rng(1000 + seed).standard_normal(m.shape)
+    return (m/np.sqrt((m*m).sum(0))).astype(np.float32)
+
+def cores_pair(L, d):
+    cx, cy = L/4 + .5, L/2 + .5
+    return [(cx, cy - d/2, 1), (cx, cy + d/2, 1), (cx + L/2, cy - d/2, -1), (cx + L/2, cy + d/2, -1)]
+
+def cores_gas(L, n, dmin, seed):
+    rng = np.random.default_rng(seed); out = []
+    for s, x0 in ((1, 0.0), (-1, L/2)):
+        pts = []
+        while len(pts) < n:
+            p = (x0 + dmin + rng.random()*(L/2 - 2*dmin), rng.random()*L)
+            if all(np.hypot(p[0] - q[0], (p[1] - q[1] + L/2) % L - L/2) >= dmin for q in pts): pts.append(p)
+        out += [(float(px) + .5, float(py) + .5, s) for px, py in pts]
+    return out
+
+if __name__ == "__main__":
+    ap = argparse.ArgumentParser(); ap.add_argument("kind", choices=("pair", "gas")); ap.add_argument("--L", type=int, required=True)
+    ap.add_argument("--d", type=float, default=12.0); ap.add_argument("--n", type=int, default=12); ap.add_argument("--dmin", type=float, default=40.0)
+    ap.add_argument("--seed", type=int, default=0); ap.add_argument("--out", default="../../out/large/init"); a = ap.parse_args()
+    os.makedirs(a.out, exist_ok=True)
+    cores = cores_pair(a.L, a.d) if a.kind == "pair" else cores_gas(a.L, a.n, a.dmin, a.seed)
+    name = f"pair_L{a.L}_d{a.d:g}_s{a.seed}" if a.kind == "pair" else f"gas_L{a.L}_n{a.n}_s{a.seed}"
+    np.savez_compressed(os.path.join(a.out, name + ".npz"), m=field(a.L, cores, a.seed))
+    json.dump(dict(kind=a.kind, L=a.L, cores=cores), open(os.path.join(a.out, name + ".json"), "w"))
+    print(os.path.join(a.out, name + ".npz"), len(cores), "cores")
