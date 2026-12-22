@@ -1,0 +1,7108 @@
+{
+ "args": {
+  "nproc": 4,
+  "relax": 500,
+  "cut": 50.0,
+  "margin": 15.0,
+  "lam": 40.0,
+  "slack": 60.0,
+  "summary": "gastrack_v6_summary.json",
+  "dry": false
+ },
+ "rows": [
+  {
+   "D": 0.0,
+   "T": 0.05,
+   "seed": 0,
+   "method": "blob",
+   "n_core": [
+    24,
+    28,
+    28,
+    28,
+    28,
+    28,
+    28,
+    28,
+    28,
+    28,
+    28
+   ],
+   "n_events": 0,
+   "same": 0,
+   "cross": 0,
+   "unclear": 0,
+   "same_loose": 0,
+   "cross_loose": 0,
+   "born_pairs": 2,
+   "left_over": [
+    0,
+    0
+   ],
+   "step_median": 5.9,
+   "step_p90": 15.6,
+   "home_ok_bad": [
+    0,
+    0
+   ],
+   "one_sided": 0,
+   "balanced": 0,
+   "not_clean": 0,
+   "intervals": [],
+   "events": []
+  },
+  {
+   "D": 0.0,
+   "T": 0.05,
+   "seed": 1,
+   "method": "blob",
+   "n_core": [
+    24,
+    24,
+    24,
+    24,
+    24,
+    24,
+    24,
+    23,
+    23,
+    23,
+    23
+   ],
+   "n_events": 1,
+   "same": 1,
+   "cross": 0,
+   "unclear": 0,
+   "same_loose": 1,
+   "cross_loose": 0,
+   "born_pairs": 0,
+   "left_over": [
+    0,
+    1
+   ],
+   "step_median": 7.5,
+   "step_p90": 20.2,
+   "home_ok_bad": [
+    0,
+    0
+   ],
+   "one_sided": 0,
+   "balanced": 0,
+   "not_clean": 1,
+   "intervals": [
+    {
+     "t0": 600000,
+     "t1": 700000,
+     "lost_L": 0,
+     "lost_R": 2,
+     "clean": false,
+     "kind": "not clean"
+    }
+   ],
+   "events": [
+    {
+     "t0": 600000,
+     "t1": 700000,
+     "cls": "same",
+     "loose": "same",
+     "d": 0.0,
+     "homes": [
+      "R",
+      "R"
+     ],
+     "amb": false,
+     "dcost": 80.0,
+     "pos": [
+      [
+       319.8,
+       136.5
+      ],
+      [
+       319.8,
+       136.5
+      ]
+     ],
+     "E_after": -0.13,
+     "true": null
+    }
+   ]
+  },
+  {
+   "D": 0.0,
+   "T": 0.05,
+   "seed": 2,
+   "method": "blob",
+   "n_core": [
+    24,
+    24,
+    24,
+    24,
+    24,
+    24,
+    24,
+    24,
+    24,
+    24,
+    24
+   ],
+   "n_events": 0,
+   "same": 0,
+   "cross": 0,
+   "unclear": 0,
+   "same_loose": 0,
+   "cross_loose": 0,
+   "born_pairs": 0,
+   "left_over": [
+    0,
+    0
+   ],
+   "step_median": 8.7,
+   "step_p90": 19.2,
+   "home_ok_bad": [
+    0,
+    0
+   ],
+   "one_sided": 0,
+   "balanced": 0,
+   "not_clean": 0,
+   "intervals": [],
+   "events": []
+  },
+  {
+   "D": 0.0,
+   "T": 0.07,
+   "seed": 0,
+   "method": "blob",
+   "n_core": [
+    24,
+    28,
+    28,
+    28,
+    28,
+    28,
+    28,
+    28,
+    28,
+    26,
+    24
+   ],
+   "n_events": 2,
+   "same": 2,
+   "cross": 0,
+   "unclear": 0,
+   "same_loose": 2,
+   "cross_loose": 0,
+   "born_pairs": 2,
+   "left_over": [
+    0,
+    0
+   ],
+   "step_median": 7.4,
+   "step_p90": 19.9,
+   "home_ok_bad": [
+    0,
+    0
+   ],
+   "one_sided": 2,
+   "balanced": 0,
+   "not_clean": 0,
+   "intervals": [
+    {
+     "t0": 800000,
+     "t1": 900000,
+     "lost_L": 2,
+     "lost_R": 0,
+     "clean": true,
+     "kind": "one_sided"
+    },
+    {
+     "t0": 900000,
+     "t1": 1000000,
+     "lost_L": 2,
+     "lost_R": 0,
+     "clean": true,
+     "kind": "one_sided"
+    }
+   ],
+   "events": [
+    {
+     "t0": 800000,
+     "t1": 900000,
+     "cls": "same",
+     "loose": "same",
+     "d": 27.7,
+     "homes": [
+      "L",
+      "L"
+     ],
+     "amb": false,
+     "dcost": 52.3,
+     "pos": [
+      [
+       46.9,
+       240.0
+      ],
+      [
+       53.3,
+       266.9
+      ]
+     ],
+     "E_after": 0.22,
+     "true": null
+    },
+    {
+     "t0": 900000,
+     "t1": 1000000,
+     "cls": "same",
+     "loose": "same",
+     "d": 16.0,
+     "homes": [
+      "L",
+      "L"
+     ],
+     "amb": false,
+     "dcost": 64.0,
+     "pos": [
+      [
+       163.8,
+       312.0
+      ],
+      [
+       159.6,
+       327.4
+      ]
+     ],
+     "E_after": 0.04,
+     "true": null
+    }
+   ]
+  },
+  {
+   "D": 0.0,
+   "T": 0.07,
+   "seed": 1,
+   "method": "blob",
+   "n_core": [
+    24,
+    24,
+    24,
+    24,
+    22,
+    22,
+    20,
+    18,
+    16,
+    16,
+    16
+   ],
+   "n_events": 4,
+   "same": 4,
+   "cross": 0,
+   "unclear": 0,
+   "same_loose": 4,
+   "cross_loose": 0,
+   "born_pairs": 0,
+   "left_over": [
+    0,
+    0
+   ],
+   "step_median": 8.7,
+   "step_p90": 25.6,
+   "home_ok_bad": [
+    0,
+    0
+   ],
+   "one_sided": 4,
+   "balanced": 0,
+   "not_clean": 0,
+   "intervals": [
+    {
+     "t0": 300000,
+     "t1": 400000,
+     "lost_L": 2,
+     "lost_R": 0,
+     "clean": true,
+     "kind": "one_sided"
+    },
+    {
+     "t0": 500000,
+     "t1": 600000,
+     "lost_L": 2,
+     "lost_R": 0,
+     "clean": true,
+     "kind": "one_sided"
+    },
+    {
+     "t0": 600000,
+     "t1": 700000,
+     "lost_L": 0,
+     "lost_R": 2,
+     "clean": true,
+     "kind": "one_sided"
+    },
+    {
+     "t0": 700000,
+     "t1": 800000,
+     "lost_L": 2,
+     "lost_R": 0,
+     "clean": true,
+     "kind": "one_sided"
+    }
+   ],
+   "events": [
+    {
+     "t0": 300000,
+     "t1": 400000,
+     "cls": "same",
+     "loose": "same",
+     "d": 0.0,
+     "homes": [
+      "L",
+      "L"
+     ],
+     "amb": false,
+     "dcost": 80.0,
+     "pos": [
+      [
+       114.5,
+       343.4
+      ],
+      [
+       114.5,
+       343.4
+      ]
+     ],
+     "E_after": -0.0,
+     "true": null
+    },
+    {
+     "t0": 500000,
+     "t1": 600000,
+     "cls": "same",
+     "loose": "same",
+     "d": 0.0,
+     "homes": [
+      "L",
+      "L"
+     ],
+     "amb": false,
+     "dcost": 74.4,
+     "pos": [
+      [
+       129.5,
+       134.4
+      ],
+      [
+       129.5,
+       134.4
+      ]
+     ],
+     "E_after": 1.23,
+     "true": null
+    },
+    {
+     "t0": 600000,
+     "t1": 700000,
+     "cls": "same",
+     "loose": "same",
+     "d": 0.0,
+     "homes": [
+      "R",
+      "R"
+     ],
+     "amb": false,
+     "dcost": 80.0,
+     "pos": [
+      [
+       319.4,
+       158.0
+      ],
+      [
+       319.4,
+       158.0
+      ]
+     ],
+     "E_after": 0.06,
+     "true": null
+    },
+    {
+     "t0": 700000,
+     "t1": 800000,
+     "cls": "same",
+     "loose": "same",
+     "d": 0.0,
+     "homes": [
+      "L",
+      "L"
+     ],
+     "amb": false,
+     "dcost": 80.0,
+     "pos": [
+      [
+       55.7,
+       123.2
+      ],
+      [
+       55.7,
+       123.2
+      ]
+     ],
+     "E_after": 0.73,
+     "true": null
+    }
+   ]
+  },
+  {
+   "D": 0.0,
+   "T": 0.07,
+   "seed": 2,
+   "method": "blob",
+   "n_core": [
+    24,
+    24,
+    25,
+    24,
+    24,
+    24,
+    24,
+    25,
+    24,
+    24,
+    24
+   ],
+   "n_events": 1,
+   "same": 0,
+   "cross": 0,
+   "unclear": 1,
+   "same_loose": 1,
+   "cross_loose": 0,
+   "born_pairs": 1,
+   "left_over": [
+    2,
+    2
+   ],
+   "step_median": 8.6,
+   "step_p90": 23.0,
+   "home_ok_bad": [
+    0,
+    0
+   ],
+   "one_sided": 0,
+   "balanced": 0,
+   "not_clean": 1,
+   "intervals": [
+    {
+     "t0": 200000,
+     "t1": 300000,
+     "lost_L": 2,
+     "lost_R": 0,
+     "clean": false,
+     "kind": "not clean"
+    }
+   ],
+   "events": [
+    {
+     "t0": 200000,
+     "t1": 300000,
+     "cls": "unclear",
+     "loose": "same",
+     "d": 0.0,
+     "homes": [
+      "L",
+      "L"
+     ],
+     "amb": true,
+     "dcost": 0.0,
+     "pos": [
+      [
+       110.4,
+       285.9
+      ],
+      [
+       110.4,
+       285.9
+      ]
+     ],
+     "E_after": 5.19,
+     "true": null
+    }
+   ]
+  },
+  {
+   "D": 0.0,
+   "T": 0.1,
+   "seed": 0,
+   "method": "blob",
+   "n_core": [
+    24,
+    27,
+    22,
+    23,
+    20,
+    20,
+    20,
+    19,
+    18,
+    19,
+    19
+   ],
+   "n_events": 9,
+   "same": 5,
+   "cross": 0,
+   "unclear": 4,
+   "same_loose": 5,
+   "cross_loose": 0,
+   "born_pairs": 8,
+   "left_over": [
+    5,
+    2
+   ],
+   "step_median": 11.9,
+   "step_p90": 28.3,
+   "home_ok_bad": [
+    0,
+    0
+   ],
+   "one_sided": 0,
+   "balanced": 0,
+   "not_clean": 4,
+   "intervals": [
+    {
+     "t0": 100000,
+     "t1": 200000,
+     "lost_L": 2,
+     "lost_R": 2,
+     "clean": false,
+     "kind": "not clean"
+    },
+    {
+     "t0": 300000,
+     "t1": 400000,
+     "lost_L": 0,
+     "lost_R": 0,
+     "clean": false,
+     "kind": "not clean"
+    },
+    {
+     "t0": 500000,
+     "t1": 600000,
+     "lost_L": 4,
+     "lost_R": 2,
+     "clean": false,
+     "kind": "not clean"
+    },
+    {
+     "t0": 600000,
+     "t1": 700000,
+     "lost_L": 3,
+     "lost_R": 0,
+     "clean": false,
+     "kind": "not clean"
+    }
+   ],
+   "events": [
+    {
+     "t0": 100000,
+     "t1": 200000,
+     "cls": "same",
+     "loose": "same",
+     "d": 0.0,
+     "homes": [
+      "L",
+      "L"
+     ],
+     "amb": false,
+     "dcost": 71.9,
+     "pos": [
+      [
+       120.6,
+       220.2
+      ],
+      [
+       120.6,
+       220.2
+      ]
+     ],
+     "E_after": 0.17,
+     "true": null
+    },
+    {
+     "t0": 100000,
+     "t1": 200000,
+     "cls": "same",
+     "loose": "same",
+     "d": 0.0,
+     "homes": [
+      "R",
+      "R"
+     ],
+     "amb": false,
+     "dcost": 71.9,
+     "pos": [
+      [
+       342.4,
+       6.0
+      ],
+      [
+       342.4,
+       6.0
+      ]
+     ],
+     "E_after": 0.18,
+     "true": null
+    },
+    {
+     "t0": 300000,
+     "t1": 400000,
+     "cls": "unclear",
+     "loose": "unclear",
+     "d": 0.0,
+     "homes": [
+      "?",
+      "?"
+     ],
+     "amb": true,
+     "dcost": null,
+     "pos": [
+      [
+       253.7,
+       314.1
+      ],
+      [
+       253.7,
+       314.1
+      ]
+     ],
+     "E_after": 0.98,
+     "true": null
+    },
+    {
+     "t0": 500000,
+     "t1": 600000,
+     "cls": "same",
+     "loose": "same",
+     "d": 0.0,
+     "homes": [
+      "R",
+      "R"
+     ],
+     "amb": false,
+     "dcost": 34.6,
+     "pos": [
+      [
+       317.8,
+       335.2
+      ],
+      [
+       317.8,
+       335.2
+      ]
+     ],
+     "E_after": -0.0,
+     "true": null
+    },
+    {
+     "t0": 500000,
+     "t1": 600000,
+     "cls": "same",
+     "loose": "same",
+     "d": 0.0,
+     "homes": [
+      "L",
+      "L"
+     ],
+     "amb": false,
+     "dcost": 34.6,
+     "pos": [
+      [
+       131.3,
+       359.6
+      ],
+      [
+       131.3,
+       359.6
+      ]
+     ],
+     "E_after": 2.32,
+     "true": null
+    },
+    {
+     "t0": 500000,
+     "t1": 600000,
+     "cls": "same",
+     "loose": "same",
+     "d": 0.0,
+     "homes": [
+      "L",
+      "L"
+     ],
+     "amb": false,
+     "dcost": 34.6,
+     "pos": [
+      [
+       53.0,
+       286.4
+      ],
+      [
+       53.0,
+       286.4
+      ]
+     ],
+     "E_after": 0.02,
+     "true": null
+    },
+    {
+     "t0": 600000,
+     "t1": 700000,
+     "cls": "unclear",
+     "loose": "unclear",
+     "d": 0.0,
+     "homes": [
+      "?",
+      "L"
+     ],
+     "amb": true,
+     "dcost": null,
+     "pos": [
+      [
+       73.2,
+       340.1
+      ],
+      [
+       73.2,
+       340.1
+      ]
+     ],
+     "E_after": 3.82,
+     "true": null
+    },
+    {
+     "t0": 600000,
+     "t1": 700000,
+     "cls": "unclear",
+     "loose": "unclear",
+     "d": 0.0,
+     "homes": [
+      "?",
+      "L"
+     ],
+     "amb": true,
+     "dcost": null,
+     "pos": [
+      [
+       73.2,
+       340.1
+      ],
+      [
+       73.2,
+       340.1
+      ]
+     ],
+     "E_after": 3.82,
+     "true": null
+    },
+    {
+     "t0": 600000,
+     "t1": 700000,
+     "cls": "unclear",
+     "loose": "unclear",
+     "d": 0.0,
+     "homes": [
+      "L",
+      "?"
+     ],
+     "amb": true,
+     "dcost": null,
+     "pos": [
+      [
+       73.2,
+       340.1
+      ],
+      [
+       73.2,
+       340.1
+      ]
+     ],
+     "E_after": 3.82,
+     "true": null
+    }
+   ]
+  },
+  {
+   "D": 0.0,
+   "T": 0.1,
+   "seed": 1,
+   "method": "blob",
+   "n_core": [
+    24,
+    22,
+    16,
+    16,
+    16,
+    16,
+    17,
+    16,
+    16,
+    14,
+    14
+   ],
+   "n_events": 6,
+   "same": 3,
+   "cross": 0,
+   "unclear": 3,
+   "same_loose": 4,
+   "cross_loose": 0,
+   "born_pairs": 0,
+   "left_over": [
+    0,
+    2
+   ],
+   "step_median": 11.2,
+   "step_p90": 27.7,
+   "home_ok_bad": [
+    0,
+    0
+   ],
+   "one_sided": 2,
+   "balanced": 0,
+   "not_clean": 2,
+   "intervals": [
+    {
+     "t0": 0,
+     "t1": 100000,
+     "lost_L": 0,
+     "lost_R": 2,
+     "clean": true,
+     "kind": "one_sided"
+    },
+    {
+     "t0": 100000,
+     "t1": 200000,
+     "lost_L": 4,
+     "lost_R": 2,
+     "clean": true,
+     "kind": "one_sided"
+    },
+    {
+     "t0": 600000,
+     "t1": 700000,
+     "lost_L": 0,
+     "lost_R": 2,
+     "clean": false,
+     "kind": "not clean"
+    },
+    {
+     "t0": 800000,
+     "t1": 900000,
+     "lost_L": 0,
+     "lost_R": 1,
+     "clean": false,
+     "kind": "not clean"
+    }
+   ],
+   "events": [
+    {
+     "t0": 0,
+     "t1": 100000,
+     "cls": "unclear",
+     "loose": "unclear",
+     "d": 56.9,
+     "homes": [
+      "R",
+      "R"
+     ],
+     "amb": false,
+     "dcost": null,
+     "pos": [
+      [
+       313.9,
+       140.7
+      ],
+      [
+       326.6,
+       196.1
+      ]
+     ],
+     "E_after": 0.07,
+     "true": null
+    },
+    {
+     "t0": 100000,
+     "t1": 200000,
+     "cls": "same",
+     "loose": "same",
+     "d": 0.0,
+     "homes": [
+      "L",
+      "L"
+     ],
+     "amb": false,
+     "dcost": 80.0,
+     "pos": [
+      [
+       114.2,
+       342.4
+      ],
+      [
+       114.2,
+       342.4
+      ]
+     ],
+     "E_after": -0.07,
+     "true": null
+    },
+    {
+     "t0": 100000,
+     "t1": 200000,
+     "cls": "same",
+     "loose": "same",
+     "d": 0.0,
+     "homes": [
+      "L",
+      "L"
+     ],
+     "amb": false,
+     "dcost": 80.0,
+     "pos": [
+      [
+       135.3,
+       135.0
+      ],
+      [
+       135.3,
+       135.0
+      ]
+     ],
+     "E_after": 0.15,
+     "true": null
+    },
+    {
+     "t0": 100000,
+     "t1": 200000,
+     "cls": "same",
+     "loose": "same",
+     "d": 0.0,
+     "homes": [
+      "R",
+      "R"
+     ],
+     "amb": false,
+     "dcost": 80.0,
+     "pos": [
+      [
+       308.9,
+       110.6
+      ],
+      [
+       308.9,
+       110.6
+      ]
+     ],
+     "E_after": 0.03,
+     "true": null
+    },
+    {
+     "t0": 600000,
+     "t1": 700000,
+     "cls": "unclear",
+     "loose": "same",
+     "d": 0.0,
+     "homes": [
+      "R",
+      "R"
+     ],
+     "amb": true,
+     "dcost": 0.0,
+     "pos": [
+      [
+       284.9,
+       238.2
+      ],
+      [
+       284.9,
+       238.2
+      ]
+     ],
+     "E_after": 3.31,
+     "true": null
+    },
+    {
+     "t0": 800000,
+     "t1": 900000,
+     "cls": "unclear",
+     "loose": "unclear",
+     "d": 0.0,
+     "homes": [
+      "R",
+      "?"
+     ],
+     "amb": true,
+     "dcost": null,
+     "pos": [
+      [
+       233.9,
+       209.9
+      ],
+      [
+       233.9,
+       209.9
+      ]
+     ],
+     "E_after": 0.08,
+     "true": null
+    }
+   ]
+  },
+  {
+   "D": 0.0,
+   "T": 0.1,
+   "seed": 2,
+   "method": "blob",
+   "n_core": [
+    24,
+    22,
+    22,
+    21,
+    20,
+    16,
+    17,
+    15,
+    15,
+    12,
+    12
+   ],
+   "n_events": 8,
+   "same": 5,
+   "cross": 0,
+   "unclear": 3,
+   "same_loose": 7,
+   "cross_loose": 0,
+   "born_pairs": 2,
+   "left_over": [
+    2,
+    2
+   ],
+   "step_median": 13.4,
+   "step_p90": 34.5,
+   "home_ok_bad": [
+    0,
+    0
+   ],
+   "one_sided": 3,
+   "balanced": 0,
+   "not_clean": 2,
+   "intervals": [
+    {
+     "t0": 0,
+     "t1": 100000,
+     "lost_L": 0,
+     "lost_R": 2,
+     "clean": true,
+     "kind": "one_sided"
+    },
+    {
+     "t0": 200000,
+     "t1": 300000,
+     "lost_L": 2,
+     "lost_R": 0,
+     "clean": false,
+     "kind": "not clean"
+    },
+    {
+     "t0": 400000,
+     "t1": 500000,
+     "lost_L": 0,
+     "lost_R": 4,
+     "clean": true,
+     "kind": "one_sided"
+    },
+    {
+     "t0": 600000,
+     "t1": 700000,
+     "lost_L": 0,
+     "lost_R": 2,
+     "clean": true,
+     "kind": "one_sided"
+    },
+    {
+     "t0": 800000,
+     "t1": 900000,
+     "lost_L": 5,
+     "lost_R": 0,
+     "clean": false,
+     "kind": "not clean"
+    }
+   ],
+   "events": [
+    {
+     "t0": 0,
+     "t1": 100000,
+     "cls": "same",
+     "loose": "same",
+     "d": 45.1,
+     "homes": [
+      "R",
+      "R"
+     ],
+     "amb": false,
+     "dcost": 30.6,
+     "pos": [
+      [
+       311.1,
+       175.8
+      ],
+      [
+       310.1,
+       130.7
+      ]
+     ],
+     "E_after": 0.03,
+     "true": null
+    },
+    {
+     "t0": 200000,
+     "t1": 300000,
+     "cls": "same",
+     "loose": "same",
+     "d": 0.0,
+     "homes": [
+      "L",
+      "L"
+     ],
+     "amb": false,
+     "dcost": 80.0,
+     "pos": [
+      [
+       71.2,
+       119.6
+      ],
+      [
+       71.2,
+       119.6
+      ]
+     ],
+     "E_after": 0.06,
+     "true": null
+    },
+    {
+     "t0": 400000,
+     "t1": 500000,
+     "cls": "same",
+     "loose": "same",
+     "d": 0.0,
+     "homes": [
+      "R",
+      "R"
+     ],
+     "amb": false,
+     "dcost": 80.0,
+     "pos": [
+      [
+       284.1,
+       308.6
+      ],
+      [
+       284.1,
+       308.6
+      ]
+     ],
+     "E_after": 0.21,
+     "true": null
+    },
+    {
+     "t0": 400000,
+     "t1": 500000,
+     "cls": "same",
+     "loose": "same",
+     "d": 0.0,
+     "homes": [
+      "R",
+      "R"
+     ],
+     "amb": false,
+     "dcost": 80.0,
+     "pos": [
+      [
+       246.3,
+       27.5
+      ],
+      [
+       246.3,
+       27.5
+      ]
+     ],
+     "E_after": 0.24,
+     "true": null
+    },
+    {
+     "t0": 600000,
+     "t1": 700000,
+     "cls": "same",
+     "loose": "same",
+     "d": 35.1,
+     "homes": [
+      "R",
+      "R"
+     ],
+     "amb": false,
+     "dcost": 44.9,
+     "pos": [
+      [
+       277.7,
+       4.0
+      ],
+      [
+       291.5,
+       36.3
+      ]
+     ],
+     "E_after": -0.01,
+     "true": null
+    },
+    {
+     "t0": 800000,
+     "t1": 900000,
+     "cls": "unclear",
+     "loose": "same",
+     "d": 0.0,
+     "homes": [
+      "L",
+      "L"
+     ],
+     "amb": true,
+     "dcost": 0.0,
+     "pos": [
+      [
+       98.5,
+       359.4
+      ],
+      [
+       98.5,
+       359.4
+      ]
+     ],
+     "E_after": 1.36,
+     "true": null
+    },
+    {
+     "t0": 800000,
+     "t1": 900000,
+     "cls": "unclear",
+     "loose": "unclear",
+     "d": 0.0,
+     "homes": [
+      "?",
+      "L"
+     ],
+     "amb": true,
+     "dcost": null,
+     "pos": [
+      [
+       98.5,
+       359.4
+      ],
+      [
+       98.5,
+       359.4
+      ]
+     ],
+     "E_after": 1.36,
+     "true": null
+    },
+    {
+     "t0": 800000,
+     "t1": 900000,
+     "cls": "unclear",
+     "loose": "same",
+     "d": 0.0,
+     "homes": [
+      "L",
+      "L"
+     ],
+     "amb": true,
+     "dcost": 0.0,
+     "pos": [
+      [
+       70.8,
+       28.0
+      ],
+      [
+       70.8,
+       28.0
+      ]
+     ],
+     "E_after": 0.0,
+     "true": null
+    }
+   ]
+  },
+  {
+   "D": 0.002,
+   "T": 0.05,
+   "seed": 0,
+   "method": "blob",
+   "n_core": [
+    24,
+    25,
+    25,
+    24,
+    25,
+    20,
+    17,
+    17,
+    16,
+    16,
+    16
+   ],
+   "n_events": 1,
+   "same": 0,
+   "cross": 0,
+   "unclear": 1,
+   "same_loose": 1,
+   "cross_loose": 0,
+   "born_pairs": 0,
+   "left_over": [
+    8,
+    2
+   ],
+   "step_median": 9.9,
+   "step_p90": 26.2,
+   "home_ok_bad": [
+    0,
+    0
+   ],
+   "one_sided": 0,
+   "balanced": 0,
+   "not_clean": 1,
+   "intervals": [
+    {
+     "t0": 400000,
+     "t1": 500000,
+     "lost_L": 2,
+     "lost_R": 0,
+     "clean": false,
+     "kind": "not clean"
+    }
+   ],
+   "events": [
+    {
+     "t0": 400000,
+     "t1": 500000,
+     "cls": "unclear",
+     "loose": "same",
+     "d": 19.4,
+     "homes": [
+      "L",
+      "L"
+     ],
+     "amb": true,
+     "dcost": 26.6,
+     "pos": [
+      [
+       1.4,
+       19.6
+      ],
+      [
+       380.5,
+       38.3
+      ]
+     ],
+     "E_after": 0.15,
+     "true": null
+    }
+   ]
+  },
+  {
+   "D": 0.002,
+   "T": 0.05,
+   "seed": 1,
+   "method": "blob",
+   "n_core": [
+    24,
+    24,
+    24,
+    22,
+    23,
+    21,
+    22,
+    20,
+    21,
+    20,
+    19
+   ],
+   "n_events": 3,
+   "same": 1,
+   "cross": 0,
+   "unclear": 2,
+   "same_loose": 1,
+   "cross_loose": 0,
+   "born_pairs": 1,
+   "left_over": [
+    6,
+    5
+   ],
+   "step_median": 15.2,
+   "step_p90": 34.1,
+   "home_ok_bad": [
+    0,
+    0
+   ],
+   "one_sided": 0,
+   "balanced": 0,
+   "not_clean": 2,
+   "intervals": [
+    {
+     "t0": 800000,
+     "t1": 900000,
+     "lost_L": 2,
+     "lost_R": 1,
+     "clean": false,
+     "kind": "not clean"
+    },
+    {
+     "t0": 900000,
+     "t1": 1000000,
+     "lost_L": 0,
+     "lost_R": 0,
+     "clean": false,
+     "kind": "not clean"
+    }
+   ],
+   "events": [
+    {
+     "t0": 800000,
+     "t1": 900000,
+     "cls": "same",
+     "loose": "same",
+     "d": 0.0,
+     "homes": [
+      "L",
+      "L"
+     ],
+     "amb": false,
+     "dcost": 59.4,
+     "pos": [
+      [
+       99.9,
+       134.1
+      ],
+      [
+       99.9,
+       134.1
+      ]
+     ],
+     "E_after": 5.15,
+     "true": null
+    },
+    {
+     "t0": 800000,
+     "t1": 900000,
+     "cls": "unclear",
+     "loose": "unclear",
+     "d": 0.0,
+     "homes": [
+      "R",
+      "?"
+     ],
+     "amb": true,
+     "dcost": null,
+     "pos": [
+      [
+       326.4,
+       183.5
+      ],
+      [
+       326.4,
+       183.5
+      ]
+     ],
+     "E_after": 2.63,
+     "true": null
+    },
+    {
+     "t0": 900000,
+     "t1": 1000000,
+     "cls": "unclear",
+     "loose": "unclear",
+     "d": 0.0,
+     "homes": [
+      "?",
+      "?"
+     ],
+     "amb": true,
+     "dcost": null,
+     "pos": [
+      [
+       378.4,
+       149.4
+      ],
+      [
+       378.4,
+       149.4
+      ]
+     ],
+     "E_after": 2.85,
+     "true": null
+    }
+   ]
+  },
+  {
+   "D": 0.002,
+   "T": 0.05,
+   "seed": 2,
+   "method": "blob",
+   "n_core": [
+    24,
+    24,
+    24,
+    22,
+    22,
+    19,
+    17,
+    16,
+    16,
+    16,
+    16
+   ],
+   "n_events": 5,
+   "same": 3,
+   "cross": 0,
+   "unclear": 2,
+   "same_loose": 4,
+   "cross_loose": 0,
+   "born_pairs": 4,
+   "left_over": [
+    7,
+    1
+   ],
+   "step_median": 10.3,
+   "step_p90": 36.0,
+   "home_ok_bad": [
+    0,
+    0
+   ],
+   "one_sided": 0,
+   "balanced": 0,
+   "not_clean": 2,
+   "intervals": [
+    {
+     "t0": 200000,
+     "t1": 300000,
+     "lost_L": 2,
+     "lost_R": 0,
+     "clean": false,
+     "kind": "not clean"
+    },
+    {
+     "t0": 900000,
+     "t1": 1000000,
+     "lost_L": 3,
+     "lost_R": 4,
+     "clean": false,
+     "kind": "not clean"
+    }
+   ],
+   "events": [
+    {
+     "t0": 200000,
+     "t1": 300000,
+     "cls": "unclear",
+     "loose": "same",
+     "d": 0.0,
+     "homes": [
+      "L",
+      "L"
+     ],
+     "amb": true,
+     "dcost": 7.8,
+     "pos": [
+      [
+       77.8,
+       294.2
+      ],
+      [
+       77.8,
+       294.2
+      ]
+     ],
+     "E_after": 5.25,
+     "true": null
+    },
+    {
+     "t0": 900000,
+     "t1": 1000000,
+     "cls": "same",
+     "loose": "same",
+     "d": 0.0,
+     "homes": [
+      "R",
+      "R"
+     ],
+     "amb": false,
+     "dcost": 63.0,
+     "pos": [
+      [
+       240.1,
+       35.6
+      ],
+      [
+       240.1,
+       35.6
+      ]
+     ],
+     "E_after": 4.92,
+     "true": null
+    },
+    {
+     "t0": 900000,
+     "t1": 1000000,
+     "cls": "same",
+     "loose": "same",
+     "d": 0.0,
+     "homes": [
+      "R",
+      "R"
+     ],
+     "amb": false,
+     "dcost": 63.0,
+     "pos": [
+      [
+       240.1,
+       35.6
+      ],
+      [
+       240.1,
+       35.6
+      ]
+     ],
+     "E_after": 4.92,
+     "true": null
+    },
+    {
+     "t0": 900000,
+     "t1": 1000000,
+     "cls": "unclear",
+     "loose": "unclear",
+     "d": 0.0,
+     "homes": [
+      "?",
+      "L"
+     ],
+     "amb": true,
+     "dcost": null,
+     "pos": [
+      [
+       122.7,
+       1.8
+      ],
+      [
+       122.7,
+       1.8
+      ]
+     ],
+     "E_after": 4.13,
+     "true": null
+    },
+    {
+     "t0": 900000,
+     "t1": 1000000,
+     "cls": "same",
+     "loose": "same",
+     "d": 0.0,
+     "homes": [
+      "L",
+      "L"
+     ],
+     "amb": false,
+     "dcost": 63.0,
+     "pos": [
+      [
+       85.0,
+       317.0
+      ],
+      [
+       85.0,
+       317.0
+      ]
+     ],
+     "E_after": 1.54,
+     "true": null
+    }
+   ]
+  },
+  {
+   "D": 0.002,
+   "T": 0.07,
+   "seed": 0,
+   "method": "blob",
+   "n_core": [
+    24,
+    25,
+    24,
+    24,
+    23,
+    21,
+    20,
+    20,
+    20,
+    19,
+    19
+   ],
+   "n_events": 1,
+   "same": 0,
+   "cross": 0,
+   "unclear": 1,
+   "same_loose": 1,
+   "cross_loose": 0,
+   "born_pairs": 0,
+   "left_over": [
+    7,
+    4
+   ],
+   "step_median": 9.7,
+   "step_p90": 26.4,
+   "home_ok_bad": [
+    0,
+    0
+   ],
+   "one_sided": 0,
+   "balanced": 0,
+   "not_clean": 1,
+   "intervals": [
+    {
+     "t0": 200000,
+     "t1": 300000,
+     "lost_L": 2,
+     "lost_R": 0,
+     "clean": false,
+     "kind": "not clean"
+    }
+   ],
+   "events": [
+    {
+     "t0": 200000,
+     "t1": 300000,
+     "cls": "unclear",
+     "loose": "same",
+     "d": 0.0,
+     "homes": [
+      "L",
+      "L"
+     ],
+     "amb": true,
+     "dcost": 2.2,
+     "pos": [
+      [
+       85.5,
+       320.7
+      ],
+      [
+       85.5,
+       320.7
+      ]
+     ],
+     "E_after": 0.7,
+     "true": null
+    }
+   ]
+  },
+  {
+   "D": 0.002,
+   "T": 0.07,
+   "seed": 1,
+   "method": "blob",
+   "n_core": [
+    24,
+    24,
+    24,
+    24,
+    23,
+    23,
+    21,
+    19,
+    16,
+    16,
+    10
+   ],
+   "n_events": 18,
+   "same": 3,
+   "cross": 0,
+   "unclear": 15,
+   "same_loose": 6,
+   "cross_loose": 0,
+   "born_pairs": 13,
+   "left_over": [
+    5,
+    1
+   ],
+   "step_median": 11.7,
+   "step_p90": 36.5,
+   "home_ok_bad": [
+    0,
+    0
+   ],
+   "one_sided": 0,
+   "balanced": 0,
+   "not_clean": 5,
+   "intervals": [
+    {
+     "t0": 500000,
+     "t1": 600000,
+     "lost_L": 0,
+     "lost_R": 6,
+     "clean": false,
+     "kind": "not clean"
+    },
+    {
+     "t0": 600000,
+     "t1": 700000,
+     "lost_L": 6,
+     "lost_R": 0,
+     "clean": false,
+     "kind": "not clean"
+    },
+    {
+     "t0": 700000,
+     "t1": 800000,
+     "lost_L": 0,
+     "lost_R": 0,
+     "clean": false,
+     "kind": "not clean"
+    },
+    {
+     "t0": 800000,
+     "t1": 900000,
+     "lost_L": 0,
+     "lost_R": 0,
+     "clean": false,
+     "kind": "not clean"
+    },
+    {
+     "t0": 900000,
+     "t1": 1000000,
+     "lost_L": 0,
+     "lost_R": 0,
+     "clean": false,
+     "kind": "not clean"
+    }
+   ],
+   "events": [
+    {
+     "t0": 500000,
+     "t1": 600000,
+     "cls": "unclear",
+     "loose": "same",
+     "d": 0.0,
+     "homes": [
+      "R",
+      "R"
+     ],
+     "amb": true,
+     "dcost": 12.2,
+     "pos": [
+      [
+       256.9,
+       347.2
+      ],
+      [
+       256.9,
+       347.2
+      ]
+     ],
+     "E_after": 1.1,
+     "true": null
+    },
+    {
+     "t0": 500000,
+     "t1": 600000,
+     "cls": "unclear",
+     "loose": "same",
+     "d": 0.0,
+     "homes": [
+      "R",
+      "R"
+     ],
+     "amb": true,
+     "dcost": 12.2,
+     "pos": [
+      [
+       256.9,
+       347.2
+      ],
+      [
+       256.9,
+       347.2
+      ]
+     ],
+     "E_after": 1.1,
+     "true": null
+    },
+    {
+     "t0": 500000,
+     "t1": 600000,
+     "cls": "unclear",
+     "loose": "same",
+     "d": 0.0,
+     "homes": [
+      "R",
+      "R"
+     ],
+     "amb": true,
+     "dcost": 12.2,
+     "pos": [
+      [
+       283.9,
+       73.6
+      ],
+      [
+       283.9,
+       73.6
+      ]
+     ],
+     "E_after": 4.15,
+     "true": null
+    },
+    {
+     "t0": 600000,
+     "t1": 700000,
+     "cls": "unclear",
+     "loose": "unclear",
+     "d": 0.0,
+     "homes": [
+      "?",
+      "?"
+     ],
+     "amb": true,
+     "dcost": null,
+     "pos": [
+      [
+       259.6,
+       10.6
+      ],
+      [
+       259.6,
+       10.6
+      ]
+     ],
+     "E_after": 4.71,
+     "true": null
+    },
+    {
+     "t0": 600000,
+     "t1": 700000,
+     "cls": "unclear",
+     "loose": "unclear",
+     "d": 0.0,
+     "homes": [
+      "?",
+      "?"
+     ],
+     "amb": true,
+     "dcost": null,
+     "pos": [
+      [
+       259.6,
+       10.6
+      ],
+      [
+       259.6,
+       10.6
+      ]
+     ],
+     "E_after": 4.71,
+     "true": null
+    },
+    {
+     "t0": 600000,
+     "t1": 700000,
+     "cls": "unclear",
+     "loose": "unclear",
+     "d": 0.0,
+     "homes": [
+      "?",
+      "?"
+     ],
+     "amb": true,
+     "dcost": null,
+     "pos": [
+      [
+       259.6,
+       10.6
+      ],
+      [
+       259.6,
+       10.6
+      ]
+     ],
+     "E_after": 4.71,
+     "true": null
+    },
+    {
+     "t0": 600000,
+     "t1": 700000,
+     "cls": "same",
+     "loose": "same",
+     "d": 0.0,
+     "homes": [
+      "L",
+      "L"
+     ],
+     "amb": false,
+     "dcost": 70.0,
+     "pos": [
+      [
+       122.0,
+       321.7
+      ],
+      [
+       122.0,
+       321.7
+      ]
+     ],
+     "E_after": -0.23,
+     "true": null
+    },
+    {
+     "t0": 600000,
+     "t1": 700000,
+     "cls": "same",
+     "loose": "same",
+     "d": 0.0,
+     "homes": [
+      "L",
+      "L"
+     ],
+     "amb": false,
+     "dcost": 70.0,
+     "pos": [
+      [
+       122.0,
+       321.7
+      ],
+      [
+       122.0,
+       321.7
+      ]
+     ],
+     "E_after": -0.23,
+     "true": null
+    },
+    {
+     "t0": 600000,
+     "t1": 700000,
+     "cls": "same",
+     "loose": "same",
+     "d": 0.0,
+     "homes": [
+      "L",
+      "L"
+     ],
+     "amb": false,
+     "dcost": 70.0,
+     "pos": [
+      [
+       125.3,
+       4.7
+      ],
+      [
+       125.3,
+       4.7
+      ]
+     ],
+     "E_after": 3.85,
+     "true": null
+    },
+    {
+     "t0": 700000,
+     "t1": 800000,
+     "cls": "unclear",
+     "loose": "unclear",
+     "d": 0.0,
+     "homes": [
+      "?",
+      "?"
+     ],
+     "amb": true,
+     "dcost": null,
+     "pos": [
+      [
+       195.7,
+       362.9
+      ],
+      [
+       195.7,
+       362.9
+      ]
+     ],
+     "E_after": 0.87,
+     "true": null
+    },
+    {
+     "t0": 700000,
+     "t1": 800000,
+     "cls": "unclear",
+     "loose": "unclear",
+     "d": 0.0,
+     "homes": [
+      "?",
+      "?"
+     ],
+     "amb": true,
+     "dcost": null,
+     "pos": [
+      [
+       195.7,
+       362.9
+      ],
+      [
+       195.7,
+       362.9
+      ]
+     ],
+     "E_after": 0.87,
+     "true": null
+    },
+    {
+     "t0": 700000,
+     "t1": 800000,
+     "cls": "unclear",
+     "loose": "unclear",
+     "d": 0.0,
+     "homes": [
+      "?",
+      "?"
+     ],
+     "amb": true,
+     "dcost": null,
+     "pos": [
+      [
+       195.7,
+       362.9
+      ],
+      [
+       195.7,
+       362.9
+      ]
+     ],
+     "E_after": 0.87,
+     "true": null
+    },
+    {
+     "t0": 800000,
+     "t1": 900000,
+     "cls": "unclear",
+     "loose": "unclear",
+     "d": 0.0,
+     "homes": [
+      "?",
+      "?"
+     ],
+     "amb": true,
+     "dcost": null,
+     "pos": [
+      [
+       142.2,
+       355.9
+      ],
+      [
+       142.2,
+       355.9
+      ]
+     ],
+     "E_after": -0.1,
+     "true": null
+    },
+    {
+     "t0": 800000,
+     "t1": 900000,
+     "cls": "unclear",
+     "loose": "unclear",
+     "d": 0.0,
+     "homes": [
+      "?",
+      "?"
+     ],
+     "amb": true,
+     "dcost": null,
+     "pos": [
+      [
+       142.2,
+       355.9
+      ],
+      [
+       142.2,
+       355.9
+      ]
+     ],
+     "E_after": -0.1,
+     "true": null
+    },
+    {
+     "t0": 800000,
+     "t1": 900000,
+     "cls": "unclear",
+     "loose": "unclear",
+     "d": 0.0,
+     "homes": [
+      "?",
+      "?"
+     ],
+     "amb": true,
+     "dcost": null,
+     "pos": [
+      [
+       229.6,
+       376.3
+      ],
+      [
+       229.6,
+       376.3
+      ]
+     ],
+     "E_after": 6.2,
+     "true": null
+    },
+    {
+     "t0": 900000,
+     "t1": 1000000,
+     "cls": "unclear",
+     "loose": "unclear",
+     "d": 0.0,
+     "homes": [
+      "?",
+      "?"
+     ],
+     "amb": true,
+     "dcost": null,
+     "pos": [
+      [
+       189.8,
+       357.7
+      ],
+      [
+       189.8,
+       357.7
+      ]
+     ],
+     "E_after": 5.47,
+     "true": null
+    },
+    {
+     "t0": 900000,
+     "t1": 1000000,
+     "cls": "unclear",
+     "loose": "unclear",
+     "d": 0.0,
+     "homes": [
+      "?",
+      "?"
+     ],
+     "amb": true,
+     "dcost": null,
+     "pos": [
+      [
+       189.8,
+       357.7
+      ],
+      [
+       189.8,
+       357.7
+      ]
+     ],
+     "E_after": 5.47,
+     "true": null
+    },
+    {
+     "t0": 900000,
+     "t1": 1000000,
+     "cls": "unclear",
+     "loose": "unclear",
+     "d": 0.0,
+     "homes": [
+      "?",
+      "?"
+     ],
+     "amb": true,
+     "dcost": null,
+     "pos": [
+      [
+       189.8,
+       357.7
+      ],
+      [
+       189.8,
+       357.7
+      ]
+     ],
+     "E_after": 5.47,
+     "true": null
+    }
+   ]
+  },
+  {
+   "D": 0.002,
+   "T": 0.07,
+   "seed": 2,
+   "method": "blob",
+   "n_core": [
+    24,
+    24,
+    21,
+    21,
+    20,
+    18,
+    17,
+    14,
+    13,
+    11,
+    11
+   ],
+   "n_events": 4,
+   "same": 2,
+   "cross": 0,
+   "unclear": 2,
+   "same_loose": 3,
+   "cross_loose": 0,
+   "born_pairs": 1,
+   "left_over": [
+    11,
+    4
+   ],
+   "step_median": 13.3,
+   "step_p90": 37.3,
+   "home_ok_bad": [
+    0,
+    0
+   ],
+   "one_sided": 0,
+   "balanced": 0,
+   "not_clean": 4,
+   "intervals": [
+    {
+     "t0": 100000,
+     "t1": 200000,
+     "lost_L": 2,
+     "lost_R": 0,
+     "clean": false,
+     "kind": "not clean"
+    },
+    {
+     "t0": 500000,
+     "t1": 600000,
+     "lost_L": 2,
+     "lost_R": 0,
+     "clean": false,
+     "kind": "not clean"
+    },
+    {
+     "t0": 700000,
+     "t1": 800000,
+     "lost_L": 0,
+     "lost_R": 2,
+     "clean": false,
+     "kind": "not clean"
+    },
+    {
+     "t0": 900000,
+     "t1": 1000000,
+     "lost_L": 1,
+     "lost_R": 0,
+     "clean": false,
+     "kind": "not clean"
+    }
+   ],
+   "events": [
+    {
+     "t0": 100000,
+     "t1": 200000,
+     "cls": "same",
+     "loose": "same",
+     "d": 0.0,
+     "homes": [
+      "L",
+      "L"
+     ],
+     "amb": false,
+     "dcost": 80.0,
+     "pos": [
+      [
+       88.6,
+       297.1
+      ],
+      [
+       88.6,
+       297.1
+      ]
+     ],
+     "E_after": 0.73,
+     "true": null
+    },
+    {
+     "t0": 500000,
+     "t1": 600000,
+     "cls": "same",
+     "loose": "same",
+     "d": 0.0,
+     "homes": [
+      "L",
+      "L"
+     ],
+     "amb": false,
+     "dcost": 44.9,
+     "pos": [
+      [
+       30.9,
+       279.2
+      ],
+      [
+       30.9,
+       279.2
+      ]
+     ],
+     "E_after": 0.13,
+     "true": null
+    },
+    {
+     "t0": 700000,
+     "t1": 800000,
+     "cls": "unclear",
+     "loose": "same",
+     "d": 0.0,
+     "homes": [
+      "R",
+      "R"
+     ],
+     "amb": true,
+     "dcost": 12.6,
+     "pos": [
+      [
+       358.5,
+       188.8
+      ],
+      [
+       358.5,
+       188.8
+      ]
+     ],
+     "E_after": 0.26,
+     "true": null
+    },
+    {
+     "t0": 900000,
+     "t1": 1000000,
+     "cls": "unclear",
+     "loose": "unclear",
+     "d": 0.0,
+     "homes": [
+      "?",
+      "L"
+     ],
+     "amb": true,
+     "dcost": null,
+     "pos": [
+      [
+       3.7,
+       28.7
+      ],
+      [
+       3.7,
+       28.7
+      ]
+     ],
+     "E_after": 0.41,
+     "true": null
+    }
+   ]
+  },
+  {
+   "D": 0.002,
+   "T": 0.1,
+   "seed": 0,
+   "method": "blob",
+   "n_core": [
+    24,
+    24,
+    22,
+    22,
+    18,
+    17,
+    16,
+    13,
+    11,
+    10,
+    4
+   ],
+   "n_events": 8,
+   "same": 2,
+   "cross": 0,
+   "unclear": 6,
+   "same_loose": 4,
+   "cross_loose": 1,
+   "born_pairs": 2,
+   "left_over": [
+    10,
+    2
+   ],
+   "step_median": 16.4,
+   "step_p90": 40.2,
+   "home_ok_bad": [
+    0,
+    0
+   ],
+   "one_sided": 0,
+   "balanced": 0,
+   "not_clean": 6,
+   "intervals": [
+    {
+     "t0": 200000,
+     "t1": 300000,
+     "lost_L": 2,
+     "lost_R": 0,
+     "clean": false,
+     "kind": "not clean"
+    },
+    {
+     "t0": 300000,
+     "t1": 400000,
+     "lost_L": 1,
+     "lost_R": 1,
+     "clean": false,
+     "kind": "not clean"
+    },
+    {
+     "t0": 600000,
+     "t1": 700000,
+     "lost_L": 0,
+     "lost_R": 2,
+     "clean": false,
+     "kind": "not clean"
+    },
+    {
+     "t0": 700000,
+     "t1": 800000,
+     "lost_L": 0,
+     "lost_R": 2,
+     "clean": false,
+     "kind": "not clean"
+    },
+    {
+     "t0": 800000,
+     "t1": 900000,
+     "lost_L": 0,
+     "lost_R": 1,
+     "clean": false,
+     "kind": "not clean"
+    },
+    {
+     "t0": 900000,
+     "t1": 1000000,
+     "lost_L": 1,
+     "lost_R": 2,
+     "clean": false,
+     "kind": "not clean"
+    }
+   ],
+   "events": [
+    {
+     "t0": 200000,
+     "t1": 300000,
+     "cls": "same",
+     "loose": "same",
+     "d": 0.0,
+     "homes": [
+      "L",
+      "L"
+     ],
+     "amb": false,
+     "dcost": 17.4,
+     "pos": [
+      [
+       98.4,
+       323.0
+      ],
+      [
+       98.4,
+       323.0
+      ]
+     ],
+     "E_after": 4.58,
+     "true": null
+    },
+    {
+     "t0": 300000,
+     "t1": 400000,
+     "cls": "unclear",
+     "loose": "cross",
+     "d": 0.0,
+     "homes": [
+      "L",
+      "R"
+     ],
+     "amb": true,
+     "dcost": 0.0,
+     "pos": [
+      [
+       379.7,
+       35.9
+      ],
+      [
+       379.7,
+       35.9
+      ]
+     ],
+     "E_after": 0.15,
+     "true": null
+    },
+    {
+     "t0": 600000,
+     "t1": 700000,
+     "cls": "unclear",
+     "loose": "same",
+     "d": 0.0,
+     "homes": [
+      "R",
+      "R"
+     ],
+     "amb": true,
+     "dcost": 10.5,
+     "pos": [
+      [
+       290.5,
+       31.9
+      ],
+      [
+       290.5,
+       31.9
+      ]
+     ],
+     "E_after": 0.55,
+     "true": null
+    },
+    {
+     "t0": 700000,
+     "t1": 800000,
+     "cls": "same",
+     "loose": "same",
+     "d": 0.0,
+     "homes": [
+      "R",
+      "R"
+     ],
+     "amb": false,
+     "dcost": 80.0,
+     "pos": [
+      [
+       330.4,
+       118.9
+      ],
+      [
+       330.4,
+       118.9
+      ]
+     ],
+     "E_after": 0.13,
+     "true": null
+    },
+    {
+     "t0": 800000,
+     "t1": 900000,
+     "cls": "unclear",
+     "loose": "unclear",
+     "d": 0.0,
+     "homes": [
+      "?",
+      "R"
+     ],
+     "amb": true,
+     "dcost": null,
+     "pos": [
+      [
+       202.2,
+       314.3
+      ],
+      [
+       202.2,
+       314.3
+      ]
+     ],
+     "E_after": 1.03,
+     "true": null
+    },
+    {
+     "t0": 900000,
+     "t1": 1000000,
+     "cls": "unclear",
+     "loose": "unclear",
+     "d": 0.0,
+     "homes": [
+      "?",
+      "?"
+     ],
+     "amb": true,
+     "dcost": null,
+     "pos": [
+      [
+       155.0,
+       326.9
+      ],
+      [
+       155.0,
+       326.9
+      ]
+     ],
+     "E_after": -0.61,
+     "true": null
+    },
+    {
+     "t0": 900000,
+     "t1": 1000000,
+     "cls": "unclear",
+     "loose": "unclear",
+     "d": 0.0,
+     "homes": [
+      "?",
+      "L"
+     ],
+     "amb": true,
+     "dcost": null,
+     "pos": [
+      [
+       155.0,
+       326.9
+      ],
+      [
+       155.0,
+       326.9
+      ]
+     ],
+     "E_after": -0.61,
+     "true": null
+    },
+    {
+     "t0": 900000,
+     "t1": 1000000,
+     "cls": "unclear",
+     "loose": "same",
+     "d": 0.0,
+     "homes": [
+      "R",
+      "R"
+     ],
+     "amb": true,
+     "dcost": 0.0,
+     "pos": [
+      [
+       238.3,
+       11.5
+      ],
+      [
+       238.3,
+       11.5
+      ]
+     ],
+     "E_after": 2.29,
+     "true": null
+    }
+   ]
+  },
+  {
+   "D": 0.002,
+   "T": 0.1,
+   "seed": 1,
+   "method": "blob",
+   "n_core": [
+    24,
+    24,
+    21,
+    20,
+    17,
+    13,
+    12,
+    10,
+    9,
+    9,
+    9
+   ],
+   "n_events": 6,
+   "same": 2,
+   "cross": 0,
+   "unclear": 4,
+   "same_loose": 5,
+   "cross_loose": 0,
+   "born_pairs": 0,
+   "left_over": [
+    4,
+    1
+   ],
+   "step_median": 14.5,
+   "step_p90": 38.0,
+   "home_ok_bad": [
+    0,
+    0
+   ],
+   "one_sided": 1,
+   "balanced": 0,
+   "not_clean": 3,
+   "intervals": [
+    {
+     "t0": 100000,
+     "t1": 200000,
+     "lost_L": 0,
+     "lost_R": 4,
+     "clean": false,
+     "kind": "not clean"
+    },
+    {
+     "t0": 300000,
+     "t1": 400000,
+     "lost_L": 2,
+     "lost_R": 0,
+     "clean": false,
+     "kind": "not clean"
+    },
+    {
+     "t0": 400000,
+     "t1": 500000,
+     "lost_L": 1,
+     "lost_R": 2,
+     "clean": false,
+     "kind": "not clean"
+    },
+    {
+     "t0": 600000,
+     "t1": 700000,
+     "lost_L": 2,
+     "lost_R": 0,
+     "clean": true,
+     "kind": "one_sided"
+    }
+   ],
+   "events": [
+    {
+     "t0": 100000,
+     "t1": 200000,
+     "cls": "unclear",
+     "loose": "same",
+     "d": 0.0,
+     "homes": [
+      "R",
+      "R"
+     ],
+     "amb": true,
+     "dcost": 12.3,
+     "pos": [
+      [
+       274.0,
+       348.0
+      ],
+      [
+       274.0,
+       348.0
+      ]
+     ],
+     "E_after": 0.28,
+     "true": null
+    },
+    {
+     "t0": 100000,
+     "t1": 200000,
+     "cls": "unclear",
+     "loose": "same",
+     "d": 0.0,
+     "homes": [
+      "R",
+      "R"
+     ],
+     "amb": true,
+     "dcost": 12.3,
+     "pos": [
+      [
+       343.9,
+       209.4
+      ],
+      [
+       343.9,
+       209.4
+      ]
+     ],
+     "E_after": 0.29,
+     "true": null
+    },
+    {
+     "t0": 300000,
+     "t1": 400000,
+     "cls": "same",
+     "loose": "same",
+     "d": 0.0,
+     "homes": [
+      "L",
+      "L"
+     ],
+     "amb": false,
+     "dcost": 22.0,
+     "pos": [
+      [
+       132.1,
+       293.6
+      ],
+      [
+       132.1,
+       293.6
+      ]
+     ],
+     "E_after": 1.53,
+     "true": null
+    },
+    {
+     "t0": 400000,
+     "t1": 500000,
+     "cls": "unclear",
+     "loose": "same",
+     "d": 0.0,
+     "homes": [
+      "R",
+      "R"
+     ],
+     "amb": true,
+     "dcost": 80.0,
+     "pos": [
+      [
+       201.6,
+       322.0
+      ],
+      [
+       201.6,
+       322.0
+      ]
+     ],
+     "E_after": 0.01,
+     "true": null
+    },
+    {
+     "t0": 400000,
+     "t1": 500000,
+     "cls": "unclear",
+     "loose": "unclear",
+     "d": 0.0,
+     "homes": [
+      "L",
+      "?"
+     ],
+     "amb": true,
+     "dcost": null,
+     "pos": [
+      [
+       155.1,
+       304.6
+      ],
+      [
+       155.1,
+       304.6
+      ]
+     ],
+     "E_after": -0.04,
+     "true": null
+    },
+    {
+     "t0": 600000,
+     "t1": 700000,
+     "cls": "same",
+     "loose": "same",
+     "d": 0.0,
+     "homes": [
+      "L",
+      "L"
+     ],
+     "amb": false,
+     "dcost": 80.0,
+     "pos": [
+      [
+       115.7,
+       116.0
+      ],
+      [
+       115.7,
+       116.0
+      ]
+     ],
+     "E_after": 0.78,
+     "true": null
+    }
+   ]
+  },
+  {
+   "D": 0.002,
+   "T": 0.1,
+   "seed": 2,
+   "method": "blob",
+   "n_core": [
+    24,
+    24,
+    23,
+    24,
+    20,
+    16,
+    13,
+    10,
+    10,
+    8,
+    8
+   ],
+   "n_events": 8,
+   "same": 1,
+   "cross": 0,
+   "unclear": 7,
+   "same_loose": 6,
+   "cross_loose": 0,
+   "born_pairs": 4,
+   "left_over": [
+    10,
+    2
+   ],
+   "step_median": 16.7,
+   "step_p90": 41.4,
+   "home_ok_bad": [
+    0,
+    0
+   ],
+   "one_sided": 0,
+   "balanced": 0,
+   "not_clean": 5,
+   "intervals": [
+    {
+     "t0": 200000,
+     "t1": 300000,
+     "lost_L": 0,
+     "lost_R": 2,
+     "clean": false,
+     "kind": "not clean"
+    },
+    {
+     "t0": 400000,
+     "t1": 500000,
+     "lost_L": 2,
+     "lost_R": 2,
+     "clean": false,
+     "kind": "not clean"
+    },
+    {
+     "t0": 500000,
+     "t1": 600000,
+     "lost_L": 4,
+     "lost_R": 2,
+     "clean": false,
+     "kind": "not clean"
+    },
+    {
+     "t0": 600000,
+     "t1": 700000,
+     "lost_L": 0,
+     "lost_R": 0,
+     "clean": false,
+     "kind": "not clean"
+    },
+    {
+     "t0": 800000,
+     "t1": 900000,
+     "lost_L": 1,
+     "lost_R": 0,
+     "clean": false,
+     "kind": "not clean"
+    }
+   ],
+   "events": [
+    {
+     "t0": 200000,
+     "t1": 300000,
+     "cls": "same",
+     "loose": "same",
+     "d": 0.0,
+     "homes": [
+      "R",
+      "R"
+     ],
+     "amb": false,
+     "dcost": 32.6,
+     "pos": [
+      [
+       244.3,
+       82.7
+      ],
+      [
+       244.3,
+       82.7
+      ]
+     ],
+     "E_after": 3.44,
+     "true": null
+    },
+    {
+     "t0": 400000,
+     "t1": 500000,
+     "cls": "unclear",
+     "loose": "same",
+     "d": 0.0,
+     "homes": [
+      "L",
+      "L"
+     ],
+     "amb": true,
+     "dcost": 0.1,
+     "pos": [
+      [
+       67.4,
+       299.5
+      ],
+      [
+       67.4,
+       299.5
+      ]
+     ],
+     "E_after": 1.83,
+     "true": null
+    },
+    {
+     "t0": 400000,
+     "t1": 500000,
+     "cls": "unclear",
+     "loose": "same",
+     "d": 0.0,
+     "homes": [
+      "R",
+      "R"
+     ],
+     "amb": true,
+     "dcost": 0.1,
+     "pos": [
+      [
+       239.8,
+       181.3
+      ],
+      [
+       239.8,
+       181.3
+      ]
+     ],
+     "E_after": 0.07,
+     "true": null
+    },
+    {
+     "t0": 500000,
+     "t1": 600000,
+     "cls": "unclear",
+     "loose": "same",
+     "d": 0.0,
+     "homes": [
+      "R",
+      "R"
+     ],
+     "amb": true,
+     "dcost": 0.0,
+     "pos": [
+      [
+       317.4,
+       52.5
+      ],
+      [
+       317.4,
+       52.5
+      ]
+     ],
+     "E_after": 1.43,
+     "true": null
+    },
+    {
+     "t0": 500000,
+     "t1": 600000,
+     "cls": "unclear",
+     "loose": "same",
+     "d": 0.0,
+     "homes": [
+      "L",
+      "L"
+     ],
+     "amb": true,
+     "dcost": 0.0,
+     "pos": [
+      [
+       156.1,
+       153.3
+      ],
+      [
+       156.1,
+       153.3
+      ]
+     ],
+     "E_after": 0.28,
+     "true": null
+    },
+    {
+     "t0": 500000,
+     "t1": 600000,
+     "cls": "unclear",
+     "loose": "same",
+     "d": 0.0,
+     "homes": [
+      "L",
+      "L"
+     ],
+     "amb": true,
+     "dcost": 0.0,
+     "pos": [
+      [
+       43.2,
+       24.3
+      ],
+      [
+       43.2,
+       24.3
+      ]
+     ],
+     "E_after": 0.71,
+     "true": null
+    },
+    {
+     "t0": 600000,
+     "t1": 700000,
+     "cls": "unclear",
+     "loose": "unclear",
+     "d": 0.0,
+     "homes": [
+      "?",
+      "?"
+     ],
+     "amb": true,
+     "dcost": null,
+     "pos": [
+      [
+       360.0,
+       44.8
+      ],
+      [
+       360.0,
+       44.8
+      ]
+     ],
+     "E_after": 2.33,
+     "true": null
+    },
+    {
+     "t0": 800000,
+     "t1": 900000,
+     "cls": "unclear",
+     "loose": "unclear",
+     "d": 0.0,
+     "homes": [
+      "L",
+      "?"
+     ],
+     "amb": true,
+     "dcost": null,
+     "pos": [
+      [
+       108.5,
+       307.7
+      ],
+      [
+       108.5,
+       307.7
+      ]
+     ],
+     "E_after": 3.52,
+     "true": null
+    }
+   ]
+  },
+  {
+   "D": 0.0,
+   "T": 0,
+   "seed": 0,
+   "method": "blob",
+   "n_core": [
+    24,
+    29,
+    29
+   ],
+   "n_events": 0,
+   "same": 0,
+   "cross": 0,
+   "unclear": 0,
+   "same_loose": 0,
+   "cross_loose": 0,
+   "born_pairs": 2,
+   "left_over": [
+    0,
+    1
+   ],
+   "step_median": 5.6,
+   "step_p90": 23.2,
+   "home_ok_bad": [
+    0,
+    0
+   ],
+   "one_sided": 0,
+   "balanced": 0,
+   "not_clean": 0,
+   "intervals": [],
+   "events": []
+  },
+  {
+   "D": 0.002,
+   "T": 0,
+   "seed": 0,
+   "method": "blob",
+   "n_core": [
+    24,
+    28,
+    28
+   ],
+   "n_events": 0,
+   "same": 0,
+   "cross": 0,
+   "unclear": 0,
+   "same_loose": 0,
+   "cross_loose": 0,
+   "born_pairs": 1,
+   "left_over": [
+    0,
+    2
+   ],
+   "step_median": 7.4,
+   "step_p90": 26.3,
+   "home_ok_bad": [
+    0,
+    0
+   ],
+   "one_sided": 0,
+   "balanced": 0,
+   "not_clean": 0,
+   "intervals": [],
+   "events": []
+  },
+  {
+   "D": 0.002,
+   "T": 0.05,
+   "seed": 0,
+   "method": "vortex",
+   "n_core": [
+    24,
+    52,
+    50,
+    46,
+    54,
+    38,
+    16,
+    22,
+    22,
+    20,
+    24
+   ],
+   "n_events": 32,
+   "same": 0,
+   "cross": 0,
+   "unclear": 32,
+   "same_loose": 1,
+   "cross_loose": 0,
+   "born_pairs": 32,
+   "left_over": [
+    0,
+    0
+   ],
+   "step_median": 7.0,
+   "step_p90": 16.9,
+   "home_ok_bad": [
+    169,
+    3
+   ],
+   "one_sided": 0,
+   "balanced": 0,
+   "not_clean": 6,
+   "intervals": [
+    {
+     "t0": 100000,
+     "t1": 200000,
+     "lost_L": 0,
+     "lost_R": 0,
+     "clean": false,
+     "kind": "not clean"
+    },
+    {
+     "t0": 200000,
+     "t1": 300000,
+     "lost_L": 0,
+     "lost_R": 0,
+     "clean": false,
+     "kind": "not clean"
+    },
+    {
+     "t0": 400000,
+     "t1": 500000,
+     "lost_L": 2,
+     "lost_R": 2,
+     "clean": false,
+     "kind": "not clean"
+    },
+    {
+     "t0": 500000,
+     "t1": 600000,
+     "lost_L": 2,
+     "lost_R": 3,
+     "clean": false,
+     "kind": "not clean"
+    },
+    {
+     "t0": 700000,
+     "t1": 800000,
+     "lost_L": 0,
+     "lost_R": 1,
+     "clean": false,
+     "kind": "not clean"
+    },
+    {
+     "t0": 800000,
+     "t1": 900000,
+     "lost_L": 0,
+     "lost_R": 0,
+     "clean": false,
+     "kind": "not clean"
+    }
+   ],
+   "events": [
+    {
+     "t0": 100000,
+     "t1": 200000,
+     "cls": "unclear",
+     "loose": "unclear",
+     "d": 8.2,
+     "homes": [
+      "?",
+      "?"
+     ],
+     "amb": true,
+     "dcost": null,
+     "pos": [
+      [
+       331.5,
+       0.5
+      ],
+      [
+       323.5,
+       382.5
+      ]
+     ],
+     "E_after": -0.0,
+     "true": "like"
+    },
+    {
+     "t0": 200000,
+     "t1": 300000,
+     "cls": "unclear",
+     "loose": "unclear",
+     "d": 10.2,
+     "homes": [
+      "?",
+      "?"
+     ],
+     "amb": true,
+     "dcost": null,
+     "pos": [
+      [
+       57.5,
+       24.5
+      ],
+      [
+       55.5,
+       34.5
+      ]
+     ],
+     "E_after": 5.71,
+     "true": "opposite"
+    },
+    {
+     "t0": 200000,
+     "t1": 300000,
+     "cls": "unclear",
+     "loose": "unclear",
+     "d": 10.0,
+     "homes": [
+      "?",
+      "?"
+     ],
+     "amb": true,
+     "dcost": null,
+     "pos": [
+      [
+       368.5,
+       267.5
+      ],
+      [
+       367.5,
+       257.5
+      ]
+     ],
+     "E_after": 5.22,
+     "true": "opposite"
+    },
+    {
+     "t0": 400000,
+     "t1": 500000,
+     "cls": "unclear",
+     "loose": "unclear",
+     "d": 8.1,
+     "homes": [
+      "?",
+      "?"
+     ],
+     "amb": true,
+     "dcost": null,
+     "pos": [
+      [
+       19.5,
+       19.5
+      ],
+      [
+       11.5,
+       18.5
+      ]
+     ],
+     "E_after": -0.02,
+     "true": "like"
+    },
+    {
+     "t0": 400000,
+     "t1": 500000,
+     "cls": "unclear",
+     "loose": "unclear",
+     "d": 8.2,
+     "homes": [
+      "?",
+      "?"
+     ],
+     "amb": true,
+     "dcost": null,
+     "pos": [
+      [
+       19.5,
+       43.5
+      ],
+      [
+       11.5,
+       41.5
+      ]
+     ],
+     "E_after": 0.25,
+     "true": "like"
+    },
+    {
+     "t0": 400000,
+     "t1": 500000,
+     "cls": "unclear",
+     "loose": "unclear",
+     "d": 8.2,
+     "homes": [
+      "?",
+      "?"
+     ],
+     "amb": true,
+     "dcost": null,
+     "pos": [
+      [
+       35.5,
+       24.5
+      ],
+      [
+       27.5,
+       22.5
+      ]
+     ],
+     "E_after": -0.04,
+     "true": "like"
+    },
+    {
+     "t0": 400000,
+     "t1": 500000,
+     "cls": "unclear",
+     "loose": "unclear",
+     "d": 8.2,
+     "homes": [
+      "?",
+      "?"
+     ],
+     "amb": true,
+     "dcost": null,
+     "pos": [
+      [
+       35.5,
+       48.5
+      ],
+      [
+       27.5,
+       46.5
+      ]
+     ],
+     "E_after": 0.18,
+     "true": "like"
+    },
+    {
+     "t0": 400000,
+     "t1": 500000,
+     "cls": "unclear",
+     "loose": "unclear",
+     "d": 8.6,
+     "homes": [
+      "?",
+      "?"
+     ],
+     "amb": true,
+     "dcost": null,
+     "pos": [
+      [
+       50.5,
+       45.5
+      ],
+      [
+       43.5,
+       50.5
+      ]
+     ],
+     "E_after": 0.15,
+     "true": "like"
+    },
+    {
+     "t0": 400000,
+     "t1": 500000,
+     "cls": "unclear",
+     "loose": "same",
+     "d": 10.0,
+     "homes": [
+      "L",
+      "L"
+     ],
+     "amb": true,
+     "dcost": 0.7,
+     "pos": [
+      [
+       51.5,
+       34.5
+      ],
+      [
+       43.5,
+       28.5
+      ]
+     ],
+     "E_after": -0.03,
+     "true": "like"
+    },
+    {
+     "t0": 400000,
+     "t1": 500000,
+     "cls": "unclear",
+     "loose": "unclear",
+     "d": 9.0,
+     "homes": [
+      "?",
+      "R"
+     ],
+     "amb": true,
+     "dcost": null,
+     "pos": [
+      [
+       309.5,
+       14.5
+      ],
+      [
+       300.5,
+       14.5
+      ]
+     ],
+     "E_after": 1.83,
+     "true": "like"
+    },
+    {
+     "t0": 400000,
+     "t1": 500000,
+     "cls": "unclear",
+     "loose": "unclear",
+     "d": 8.0,
+     "homes": [
+      "?",
+      "?"
+     ],
+     "amb": true,
+     "dcost": null,
+     "pos": [
+      [
+       311.5,
+       24.5
+      ],
+      [
+       303.5,
+       24.5
+      ]
+     ],
+     "E_after": 1.96,
+     "true": "like"
+    },
+    {
+     "t0": 400000,
+     "t1": 500000,
+     "cls": "unclear",
+     "loose": "unclear",
+     "d": 9.2,
+     "homes": [
+      "?",
+      "?"
+     ],
+     "amb": true,
+     "dcost": null,
+     "pos": [
+      [
+       326.5,
+       17.5
+      ],
+      [
+       317.5,
+       15.5
+      ]
+     ],
+     "E_after": 4.12,
+     "true": "like"
+    },
+    {
+     "t0": 400000,
+     "t1": 500000,
+     "cls": "unclear",
+     "loose": "unclear",
+     "d": 12.5,
+     "homes": [
+      "R",
+      "?"
+     ],
+     "amb": true,
+     "dcost": null,
+     "pos": [
+      [
+       335.5,
+       16.5
+      ],
+      [
+       329.5,
+       27.5
+      ]
+     ],
+     "E_after": 4.55,
+     "true": "opposite"
+    },
+    {
+     "t0": 400000,
+     "t1": 500000,
+     "cls": "unclear",
+     "loose": "unclear",
+     "d": 9.0,
+     "homes": [
+      "?",
+      "?"
+     ],
+     "amb": true,
+     "dcost": null,
+     "pos": [
+      [
+       353.5,
+       16.5
+      ],
+      [
+       344.5,
+       16.5
+      ]
+     ],
+     "E_after": 1.51,
+     "true": "like"
+    },
+    {
+     "t0": 400000,
+     "t1": 500000,
+     "cls": "unclear",
+     "loose": "unclear",
+     "d": 8.5,
+     "homes": [
+      "?",
+      "?"
+     ],
+     "amb": true,
+     "dcost": null,
+     "pos": [
+      [
+       354.5,
+       33.5
+      ],
+      [
+       346.5,
+       30.5
+      ]
+     ],
+     "E_after": 1.29,
+     "true": "like"
+    },
+    {
+     "t0": 400000,
+     "t1": 500000,
+     "cls": "unclear",
+     "loose": "unclear",
+     "d": 9.2,
+     "homes": [
+      "?",
+      "?"
+     ],
+     "amb": true,
+     "dcost": null,
+     "pos": [
+      [
+       370.5,
+       19.5
+      ],
+      [
+       361.5,
+       17.5
+      ]
+     ],
+     "E_after": 0.31,
+     "true": "like"
+    },
+    {
+     "t0": 400000,
+     "t1": 500000,
+     "cls": "unclear",
+     "loose": "unclear",
+     "d": 8.2,
+     "homes": [
+      "?",
+      "?"
+     ],
+     "amb": true,
+     "dcost": null,
+     "pos": [
+      [
+       370.5,
+       37.5
+      ],
+      [
+       362.5,
+       35.5
+      ]
+     ],
+     "E_after": 0.43,
+     "true": "like"
+    },
+    {
+     "t0": 400000,
+     "t1": 500000,
+     "cls": "unclear",
+     "loose": "unclear",
+     "d": 8.5,
+     "homes": [
+      "?",
+      "?"
+     ],
+     "amb": true,
+     "dcost": null,
+     "pos": [
+      [
+       378.5,
+       20.5
+      ],
+      [
+       2.5,
+       17.5
+      ]
+     ],
+     "E_after": 0.04,
+     "true": "like"
+    },
+    {
+     "t0": 400000,
+     "t1": 500000,
+     "cls": "unclear",
+     "loose": "unclear",
+     "d": 8.1,
+     "homes": [
+      "?",
+      "?"
+     ],
+     "amb": true,
+     "dcost": null,
+     "pos": [
+      [
+       379.5,
+       38.5
+      ],
+      [
+       3.5,
+       39.5
+      ]
+     ],
+     "E_after": 0.31,
+     "true": "like"
+    },
+    {
+     "t0": 500000,
+     "t1": 600000,
+     "cls": "unclear",
+     "loose": "unclear",
+     "d": 9.2,
+     "homes": [
+      "?",
+      "L"
+     ],
+     "amb": true,
+     "dcost": null,
+     "pos": [
+      [
+       194.5,
+       253.5
+      ],
+      [
+       187.5,
+       247.5
+      ]
+     ],
+     "E_after": 0.12,
+     "true": "like"
+    },
+    {
+     "t0": 500000,
+     "t1": 600000,
+     "cls": "unclear",
+     "loose": "unclear",
+     "d": 8.5,
+     "homes": [
+      "?",
+      "L"
+     ],
+     "amb": true,
+     "dcost": null,
+     "pos": [
+      [
+       197.5,
+       231.5
+      ],
+      [
+       189.5,
+       228.5
+      ]
+     ],
+     "E_after": 0.05,
+     "true": "like"
+    },
+    {
+     "t0": 500000,
+     "t1": 600000,
+     "cls": "unclear",
+     "loose": "unclear",
+     "d": 8.1,
+     "homes": [
+      "?",
+      "?"
+     ],
+     "amb": true,
+     "dcost": null,
+     "pos": [
+      [
+       208.5,
+       242.5
+      ],
+      [
+       201.5,
+       238.5
+      ]
+     ],
+     "E_after": -0.01,
+     "true": "like"
+    },
+    {
+     "t0": 500000,
+     "t1": 600000,
+     "cls": "unclear",
+     "loose": "unclear",
+     "d": 9.4,
+     "homes": [
+      "?",
+      "?"
+     ],
+     "amb": true,
+     "dcost": null,
+     "pos": [
+      [
+       209.5,
+       262.5
+      ],
+      [
+       201.5,
+       257.5
+      ]
+     ],
+     "E_after": 0.16,
+     "true": "like"
+    },
+    {
+     "t0": 500000,
+     "t1": 600000,
+     "cls": "unclear",
+     "loose": "unclear",
+     "d": 7.6,
+     "homes": [
+      "?",
+      "?"
+     ],
+     "amb": true,
+     "dcost": null,
+     "pos": [
+      [
+       223.5,
+       249.5
+      ],
+      [
+       216.5,
+       246.5
+      ]
+     ],
+     "E_after": -0.1,
+     "true": "like"
+    },
+    {
+     "t0": 500000,
+     "t1": 600000,
+     "cls": "unclear",
+     "loose": "unclear",
+     "d": 8.1,
+     "homes": [
+      "?",
+      "?"
+     ],
+     "amb": true,
+     "dcost": null,
+     "pos": [
+      [
+       223.5,
+       270.5
+      ],
+      [
+       216.5,
+       266.5
+      ]
+     ],
+     "E_after": 0.38,
+     "true": "like"
+    },
+    {
+     "t0": 500000,
+     "t1": 600000,
+     "cls": "unclear",
+     "loose": "unclear",
+     "d": 8.1,
+     "homes": [
+      "?",
+      "?"
+     ],
+     "amb": true,
+     "dcost": null,
+     "pos": [
+      [
+       236.5,
+       280.5
+      ],
+      [
+       229.5,
+       276.5
+      ]
+     ],
+     "E_after": 2.46,
+     "true": "like"
+    },
+    {
+     "t0": 500000,
+     "t1": 600000,
+     "cls": "unclear",
+     "loose": "unclear",
+     "d": 8.6,
+     "homes": [
+      "R",
+      "?"
+     ],
+     "amb": true,
+     "dcost": null,
+     "pos": [
+      [
+       238.5,
+       258.5
+      ],
+      [
+       231.5,
+       253.5
+      ]
+     ],
+     "E_after": -0.27,
+     "true": "like"
+    },
+    {
+     "t0": 500000,
+     "t1": 600000,
+     "cls": "unclear",
+     "loose": "unclear",
+     "d": 9.2,
+     "homes": [
+      "?",
+      "?"
+     ],
+     "amb": true,
+     "dcost": null,
+     "pos": [
+      [
+       252.5,
+       276.5
+      ],
+      [
+       245.5,
+       270.5
+      ]
+     ],
+     "E_after": 5.52,
+     "true": "like"
+    },
+    {
+     "t0": 500000,
+     "t1": 600000,
+     "cls": "unclear",
+     "loose": "unclear",
+     "d": 8.2,
+     "homes": [
+      "R",
+      "?"
+     ],
+     "amb": true,
+     "dcost": null,
+     "pos": [
+      [
+       252.5,
+       286.5
+      ],
+      [
+       244.5,
+       284.5
+      ]
+     ],
+     "E_after": 5.64,
+     "true": "like"
+    },
+    {
+     "t0": 500000,
+     "t1": 600000,
+     "cls": "unclear",
+     "loose": "unclear",
+     "d": 15.6,
+     "homes": [
+      "R",
+      "?"
+     ],
+     "amb": true,
+     "dcost": null,
+     "pos": [
+      [
+       335.5,
+       31.5
+      ],
+      [
+       323.5,
+       21.5
+      ]
+     ],
+     "E_after": 3.85,
+     "true": "opposite"
+    },
+    {
+     "t0": 700000,
+     "t1": 800000,
+     "cls": "unclear",
+     "loose": "unclear",
+     "d": 10.4,
+     "homes": [
+      "R",
+      "?"
+     ],
+     "amb": true,
+     "dcost": null,
+     "pos": [
+      [
+       264.5,
+       297.5
+      ],
+      [
+       261.5,
+       287.5
+      ]
+     ],
+     "E_after": 3.9,
+     "true": "opposite"
+    },
+    {
+     "t0": 800000,
+     "t1": 900000,
+     "cls": "unclear",
+     "loose": "unclear",
+     "d": 9.8,
+     "homes": [
+      "?",
+      "?"
+     ],
+     "amb": true,
+     "dcost": null,
+     "pos": [
+      [
+       241.5,
+       286.5
+      ],
+      [
+       237.5,
+       295.5
+      ]
+     ],
+     "E_after": 3.25,
+     "true": "opposite"
+    }
+   ]
+  },
+  {
+   "D": 0.002,
+   "T": 0.05,
+   "seed": 1,
+   "method": "vortex",
+   "n_core": [
+    24,
+    24,
+    24,
+    24,
+    24,
+    24,
+    24,
+    24,
+    30,
+    34,
+    24
+   ],
+   "n_events": 5,
+   "same": 0,
+   "cross": 0,
+   "unclear": 5,
+   "same_loose": 0,
+   "cross_loose": 0,
+   "born_pairs": 5,
+   "left_over": [
+    0,
+    0
+   ],
+   "step_median": 8.0,
+   "step_p90": 20.1,
+   "home_ok_bad": [
+    237,
+    1
+   ],
+   "one_sided": 0,
+   "balanced": 0,
+   "not_clean": 1,
+   "intervals": [
+    {
+     "t0": 900000,
+     "t1": 1000000,
+     "lost_L": 0,
+     "lost_R": 1,
+     "clean": false,
+     "kind": "not clean"
+    }
+   ],
+   "events": [
+    {
+     "t0": 900000,
+     "t1": 1000000,
+     "cls": "unclear",
+     "loose": "unclear",
+     "d": 12.2,
+     "homes": [
+      "?",
+      "?"
+     ],
+     "amb": true,
+     "dcost": null,
+     "pos": [
+      [
+       247.5,
+       353.5
+      ],
+      [
+       245.5,
+       365.5
+      ]
+     ],
+     "E_after": 3.64,
+     "true": "opposite"
+    },
+    {
+     "t0": 900000,
+     "t1": 1000000,
+     "cls": "unclear",
+     "loose": "unclear",
+     "d": 8.1,
+     "homes": [
+      "?",
+      "?"
+     ],
+     "amb": true,
+     "dcost": null,
+     "pos": [
+      [
+       260.5,
+       373.5
+      ],
+      [
+       252.5,
+       372.5
+      ]
+     ],
+     "E_after": 3.83,
+     "true": "like"
+    },
+    {
+     "t0": 900000,
+     "t1": 1000000,
+     "cls": "unclear",
+     "loose": "unclear",
+     "d": 8.5,
+     "homes": [
+      "?",
+      "R"
+     ],
+     "amb": true,
+     "dcost": null,
+     "pos": [
+      [
+       263.5,
+       358.5
+      ],
+      [
+       255.5,
+       355.5
+      ]
+     ],
+     "E_after": 1.89,
+     "true": "like"
+    },
+    {
+     "t0": 900000,
+     "t1": 1000000,
+     "cls": "unclear",
+     "loose": "unclear",
+     "d": 8.1,
+     "homes": [
+      "?",
+      "?"
+     ],
+     "amb": true,
+     "dcost": null,
+     "pos": [
+      [
+       277.5,
+       371.5
+      ],
+      [
+       269.5,
+       372.5
+      ]
+     ],
+     "E_after": 0.53,
+     "true": "like"
+    },
+    {
+     "t0": 900000,
+     "t1": 1000000,
+     "cls": "unclear",
+     "loose": "unclear",
+     "d": 8.1,
+     "homes": [
+      "?",
+      "?"
+     ],
+     "amb": true,
+     "dcost": null,
+     "pos": [
+      [
+       279.5,
+       360.5
+      ],
+      [
+       271.5,
+       359.5
+      ]
+     ],
+     "E_after": 0.07,
+     "true": "like"
+    }
+   ]
+  },
+  {
+   "D": 0.002,
+   "T": 0.05,
+   "seed": 2,
+   "method": "vortex",
+   "n_core": [
+    24,
+    24,
+    24,
+    24,
+    24,
+    44,
+    22,
+    26,
+    20,
+    20,
+    20
+   ],
+   "n_events": 14,
+   "same": 1,
+   "cross": 0,
+   "unclear": 13,
+   "same_loose": 1,
+   "cross_loose": 0,
+   "born_pairs": 12,
+   "left_over": [
+    0,
+    0
+   ],
+   "step_median": 8.9,
+   "step_p90": 22.9,
+   "home_ok_bad": [
+    213,
+    0
+   ],
+   "one_sided": 0,
+   "balanced": 0,
+   "not_clean": 2,
+   "intervals": [
+    {
+     "t0": 500000,
+     "t1": 600000,
+     "lost_L": 3,
+     "lost_R": 1,
+     "clean": false,
+     "kind": "not clean"
+    },
+    {
+     "t0": 700000,
+     "t1": 800000,
+     "lost_L": 0,
+     "lost_R": 2,
+     "clean": false,
+     "kind": "not clean"
+    }
+   ],
+   "events": [
+    {
+     "t0": 500000,
+     "t1": 600000,
+     "cls": "unclear",
+     "loose": "unclear",
+     "d": 11.7,
+     "homes": [
+      "?",
+      "L"
+     ],
+     "amb": true,
+     "dcost": null,
+     "pos": [
+      [
+       127.5,
+       157.5
+      ],
+      [
+       123.5,
+       146.5
+      ]
+     ],
+     "E_after": 4.74,
+     "true": "opposite"
+    },
+    {
+     "t0": 500000,
+     "t1": 600000,
+     "cls": "unclear",
+     "loose": "unclear",
+     "d": 8.1,
+     "homes": [
+      "?",
+      "?"
+     ],
+     "amb": true,
+     "dcost": null,
+     "pos": [
+      [
+       143.5,
+       159.5
+      ],
+      [
+       135.5,
+       158.5
+      ]
+     ],
+     "E_after": 1.82,
+     "true": "like"
+    },
+    {
+     "t0": 500000,
+     "t1": 600000,
+     "cls": "unclear",
+     "loose": "unclear",
+     "d": 9.8,
+     "homes": [
+      "L",
+      "?"
+     ],
+     "amb": true,
+     "dcost": null,
+     "pos": [
+      [
+       148.5,
+       135.5
+      ],
+      [
+       139.5,
+       139.5
+      ]
+     ],
+     "E_after": 1.39,
+     "true": "like"
+    },
+    {
+     "t0": 500000,
+     "t1": 600000,
+     "cls": "unclear",
+     "loose": "unclear",
+     "d": 8.1,
+     "homes": [
+      "?",
+      "?"
+     ],
+     "amb": true,
+     "dcost": null,
+     "pos": [
+      [
+       159.5,
+       162.5
+      ],
+      [
+       151.5,
+       161.5
+      ]
+     ],
+     "E_after": 0.22,
+     "true": "like"
+    },
+    {
+     "t0": 500000,
+     "t1": 600000,
+     "cls": "unclear",
+     "loose": "unclear",
+     "d": 10.4,
+     "homes": [
+      "?",
+      "L"
+     ],
+     "amb": true,
+     "dcost": null,
+     "pos": [
+      [
+       161.5,
+       142.5
+      ],
+      [
+       151.5,
+       139.5
+      ]
+     ],
+     "E_after": 0.95,
+     "true": "like"
+    },
+    {
+     "t0": 500000,
+     "t1": 600000,
+     "cls": "unclear",
+     "loose": "unclear",
+     "d": 8.2,
+     "homes": [
+      "?",
+      "?"
+     ],
+     "amb": true,
+     "dcost": null,
+     "pos": [
+      [
+       175.5,
+       166.5
+      ],
+      [
+       167.5,
+       164.5
+      ]
+     ],
+     "E_after": 0.25,
+     "true": "like"
+    },
+    {
+     "t0": 500000,
+     "t1": 600000,
+     "cls": "unclear",
+     "loose": "unclear",
+     "d": 8.2,
+     "homes": [
+      "?",
+      "?"
+     ],
+     "amb": true,
+     "dcost": null,
+     "pos": [
+      [
+       177.5,
+       147.5
+      ],
+      [
+       169.5,
+       145.5
+      ]
+     ],
+     "E_after": 0.12,
+     "true": "like"
+    },
+    {
+     "t0": 500000,
+     "t1": 600000,
+     "cls": "unclear",
+     "loose": "unclear",
+     "d": 8.1,
+     "homes": [
+      "?",
+      "?"
+     ],
+     "amb": true,
+     "dcost": null,
+     "pos": [
+      [
+       191.5,
+       170.5
+      ],
+      [
+       183.5,
+       169.5
+      ]
+     ],
+     "E_after": 0.46,
+     "true": "like"
+    },
+    {
+     "t0": 500000,
+     "t1": 600000,
+     "cls": "unclear",
+     "loose": "unclear",
+     "d": 8.2,
+     "homes": [
+      "?",
+      "?"
+     ],
+     "amb": true,
+     "dcost": null,
+     "pos": [
+      [
+       192.5,
+       152.5
+      ],
+      [
+       184.5,
+       150.5
+      ]
+     ],
+     "E_after": -0.1,
+     "true": "like"
+    },
+    {
+     "t0": 500000,
+     "t1": 600000,
+     "cls": "unclear",
+     "loose": "unclear",
+     "d": 7.6,
+     "homes": [
+      "?",
+      "?"
+     ],
+     "amb": true,
+     "dcost": null,
+     "pos": [
+      [
+       207.5,
+       158.5
+      ],
+      [
+       200.5,
+       155.5
+      ]
+     ],
+     "E_after": -0.15,
+     "true": "like"
+    },
+    {
+     "t0": 500000,
+     "t1": 600000,
+     "cls": "unclear",
+     "loose": "unclear",
+     "d": 8.1,
+     "homes": [
+      "R",
+      "?"
+     ],
+     "amb": true,
+     "dcost": null,
+     "pos": [
+      [
+       208.5,
+       173.5
+      ],
+      [
+       200.5,
+       172.5
+      ]
+     ],
+     "E_after": 0.78,
+     "true": "like"
+    },
+    {
+     "t0": 700000,
+     "t1": 800000,
+     "cls": "unclear",
+     "loose": "unclear",
+     "d": 8.1,
+     "homes": [
+      "?",
+      "?"
+     ],
+     "amb": true,
+     "dcost": null,
+     "pos": [
+      [
+       255.5,
+       169.5
+      ],
+      [
+       247.5,
+       168.5
+      ]
+     ],
+     "E_after": 1.84,
+     "true": "like"
+    },
+    {
+     "t0": 700000,
+     "t1": 800000,
+     "cls": "unclear",
+     "loose": "unclear",
+     "d": 10.3,
+     "homes": [
+      "?",
+      "?"
+     ],
+     "amb": true,
+     "dcost": null,
+     "pos": [
+      [
+       263.5,
+       171.5
+      ],
+      [
+       258.5,
+       180.5
+      ]
+     ],
+     "E_after": 2.18,
+     "true": "opposite"
+    },
+    {
+     "t0": 700000,
+     "t1": 800000,
+     "cls": "same",
+     "loose": "same",
+     "d": 10.0,
+     "homes": [
+      "R",
+      "R"
+     ],
+     "amb": false,
+     "dcost": 70.0,
+     "pos": [
+      [
+       318.5,
+       202.5
+      ],
+      [
+       317.5,
+       192.5
+      ]
+     ],
+     "E_after": -0.02,
+     "true": "like"
+    }
+   ]
+  },
+  {
+   "D": 0.002,
+   "T": 0.07,
+   "seed": 0,
+   "method": "vortex",
+   "n_core": [
+    24,
+    52,
+    52,
+    54,
+    46,
+    44,
+    46,
+    50,
+    46,
+    48,
+    44
+   ],
+   "n_events": 15,
+   "same": 1,
+   "cross": 0,
+   "unclear": 14,
+   "same_loose": 2,
+   "cross_loose": 0,
+   "born_pairs": 25,
+   "left_over": [
+    0,
+    0
+   ],
+   "step_median": 7.7,
+   "step_p90": 15.0,
+   "home_ok_bad": [
+    169,
+    2
+   ],
+   "one_sided": 0,
+   "balanced": 0,
+   "not_clean": 6,
+   "intervals": [
+    {
+     "t0": 300000,
+     "t1": 400000,
+     "lost_L": 0,
+     "lost_R": 1,
+     "clean": false,
+     "kind": "not clean"
+    },
+    {
+     "t0": 400000,
+     "t1": 500000,
+     "lost_L": 2,
+     "lost_R": 0,
+     "clean": false,
+     "kind": "not clean"
+    },
+    {
+     "t0": 600000,
+     "t1": 700000,
+     "lost_L": 2,
+     "lost_R": 0,
+     "clean": false,
+     "kind": "not clean"
+    },
+    {
+     "t0": 700000,
+     "t1": 800000,
+     "lost_L": 0,
+     "lost_R": 0,
+     "clean": false,
+     "kind": "not clean"
+    },
+    {
+     "t0": 800000,
+     "t1": 900000,
+     "lost_L": 0,
+     "lost_R": 0,
+     "clean": false,
+     "kind": "not clean"
+    },
+    {
+     "t0": 900000,
+     "t1": 1000000,
+     "lost_L": 0,
+     "lost_R": 2,
+     "clean": false,
+     "kind": "not clean"
+    }
+   ],
+   "events": [
+    {
+     "t0": 300000,
+     "t1": 400000,
+     "cls": "unclear",
+     "loose": "unclear",
+     "d": 10.4,
+     "homes": [
+      "?",
+      "R"
+     ],
+     "amb": true,
+     "dcost": null,
+     "pos": [
+      [
+       289.5,
+       25.5
+      ],
+      [
+       286.5,
+       15.5
+      ]
+     ],
+     "E_after": 3.02,
+     "true": "opposite"
+    },
+    {
+     "t0": 300000,
+     "t1": 400000,
+     "cls": "unclear",
+     "loose": "unclear",
+     "d": 8.1,
+     "homes": [
+      "?",
+      "?"
+     ],
+     "amb": true,
+     "dcost": null,
+     "pos": [
+      [
+       303.5,
+       16.5
+      ],
+      [
+       295.5,
+       15.5
+      ]
+     ],
+     "E_after": 1.11,
+     "true": "like"
+    },
+    {
+     "t0": 300000,
+     "t1": 400000,
+     "cls": "unclear",
+     "loose": "unclear",
+     "d": 8.1,
+     "homes": [
+      "?",
+      "?"
+     ],
+     "amb": true,
+     "dcost": null,
+     "pos": [
+      [
+       305.5,
+       28.5
+      ],
+      [
+       297.5,
+       27.5
+      ]
+     ],
+     "E_after": 1.9,
+     "true": "like"
+    },
+    {
+     "t0": 300000,
+     "t1": 400000,
+     "cls": "unclear",
+     "loose": "unclear",
+     "d": 9.2,
+     "homes": [
+      "?",
+      "?"
+     ],
+     "amb": true,
+     "dcost": null,
+     "pos": [
+      [
+       320.5,
+       19.5
+      ],
+      [
+       311.5,
+       17.5
+      ]
+     ],
+     "E_after": 2.22,
+     "true": "like"
+    },
+    {
+     "t0": 400000,
+     "t1": 500000,
+     "cls": "unclear",
+     "loose": "same",
+     "d": 10.0,
+     "homes": [
+      "L",
+      "L"
+     ],
+     "amb": true,
+     "dcost": 10.6,
+     "pos": [
+      [
+       33.5,
+       55.5
+      ],
+      [
+       32.5,
+       45.5
+      ]
+     ],
+     "E_after": 4.63,
+     "true": "opposite"
+    },
+    {
+     "t0": 600000,
+     "t1": 700000,
+     "cls": "unclear",
+     "loose": "unclear",
+     "d": 15.3,
+     "homes": [
+      "?",
+      "?"
+     ],
+     "amb": true,
+     "dcost": null,
+     "pos": [
+      [
+       31.5,
+       277.5
+      ],
+      [
+       18.5,
+       269.5
+      ]
+     ],
+     "E_after": 6.11,
+     "true": "opposite"
+    },
+    {
+     "t0": 600000,
+     "t1": 700000,
+     "cls": "same",
+     "loose": "same",
+     "d": 10.4,
+     "homes": [
+      "L",
+      "L"
+     ],
+     "amb": false,
+     "dcost": 49.5,
+     "pos": [
+      [
+       168.5,
+       242.5
+      ],
+      [
+       165.5,
+       252.5
+      ]
+     ],
+     "E_after": 0.06,
+     "true": "like"
+    },
+    {
+     "t0": 700000,
+     "t1": 800000,
+     "cls": "unclear",
+     "loose": "unclear",
+     "d": 8.2,
+     "homes": [
+      "?",
+      "?"
+     ],
+     "amb": true,
+     "dcost": null,
+     "pos": [
+      [
+       23.5,
+       52.5
+      ],
+      [
+       15.5,
+       54.5
+      ]
+     ],
+     "E_after": 3.15,
+     "true": "like"
+    },
+    {
+     "t0": 700000,
+     "t1": 800000,
+     "cls": "unclear",
+     "loose": "unclear",
+     "d": 10.8,
+     "homes": [
+      "?",
+      "?"
+     ],
+     "amb": true,
+     "dcost": null,
+     "pos": [
+      [
+       299.5,
+       40.5
+      ],
+      [
+       295.5,
+       30.5
+      ]
+     ],
+     "E_after": 4.26,
+     "true": "opposite"
+    },
+    {
+     "t0": 700000,
+     "t1": 800000,
+     "cls": "unclear",
+     "loose": "unclear",
+     "d": 9.1,
+     "homes": [
+      "?",
+      "?"
+     ],
+     "amb": true,
+     "dcost": null,
+     "pos": [
+      [
+       316.5,
+       44.5
+      ],
+      [
+       307.5,
+       43.5
+      ]
+     ],
+     "E_after": 0.85,
+     "true": "like"
+    },
+    {
+     "t0": 800000,
+     "t1": 900000,
+     "cls": "unclear",
+     "loose": "unclear",
+     "d": 11.4,
+     "homes": [
+      "?",
+      "?"
+     ],
+     "amb": true,
+     "dcost": null,
+     "pos": [
+      [
+       240.5,
+       276.5
+      ],
+      [
+       233.5,
+       285.5
+      ]
+     ],
+     "E_after": 0.51,
+     "true": "like"
+    },
+    {
+     "t0": 900000,
+     "t1": 1000000,
+     "cls": "unclear",
+     "loose": "unclear",
+     "d": 10.2,
+     "homes": [
+      "?",
+      "?"
+     ],
+     "amb": true,
+     "dcost": null,
+     "pos": [
+      [
+       24.5,
+       46.5
+      ],
+      [
+       22.5,
+       36.5
+      ]
+     ],
+     "E_after": 3.91,
+     "true": "opposite"
+    },
+    {
+     "t0": 900000,
+     "t1": 1000000,
+     "cls": "unclear",
+     "loose": "unclear",
+     "d": 15.8,
+     "homes": [
+      "?",
+      "?"
+     ],
+     "amb": true,
+     "dcost": null,
+     "pos": [
+      [
+       35.5,
+       279.5
+      ],
+      [
+       22.5,
+       270.5
+      ]
+     ],
+     "E_after": 5.58,
+     "true": "opposite"
+    },
+    {
+     "t0": 900000,
+     "t1": 1000000,
+     "cls": "unclear",
+     "loose": "unclear",
+     "d": 10.0,
+     "homes": [
+      "R",
+      "?"
+     ],
+     "amb": true,
+     "dcost": null,
+     "pos": [
+      [
+       245.5,
+       290.5
+      ],
+      [
+       237.5,
+       296.5
+      ]
+     ],
+     "E_after": 2.75,
+     "true": "like"
+    },
+    {
+     "t0": 900000,
+     "t1": 1000000,
+     "cls": "unclear",
+     "loose": "unclear",
+     "d": 8.9,
+     "homes": [
+      "?",
+      "R"
+     ],
+     "amb": true,
+     "dcost": null,
+     "pos": [
+      [
+       255.5,
+       304.5
+      ],
+      [
+       251.5,
+       312.5
+      ]
+     ],
+     "E_after": 1.45,
+     "true": "like"
+    }
+   ]
+  },
+  {
+   "D": 0.002,
+   "T": 0.07,
+   "seed": 1,
+   "method": "vortex",
+   "n_core": [
+    24,
+    24,
+    24,
+    26,
+    24,
+    26,
+    28,
+    24,
+    24,
+    24,
+    22
+   ],
+   "n_events": 7,
+   "same": 4,
+   "cross": 0,
+   "unclear": 3,
+   "same_loose": 4,
+   "cross_loose": 0,
+   "born_pairs": 6,
+   "left_over": [
+    0,
+    0
+   ],
+   "step_median": 12.2,
+   "step_p90": 26.4,
+   "home_ok_bad": [
+    204,
+    10
+   ],
+   "one_sided": 0,
+   "balanced": 0,
+   "not_clean": 3,
+   "intervals": [
+    {
+     "t0": 300000,
+     "t1": 400000,
+     "lost_L": 0,
+     "lost_R": 1,
+     "clean": false,
+     "kind": "not clean"
+    },
+    {
+     "t0": 600000,
+     "t1": 700000,
+     "lost_L": 0,
+     "lost_R": 1,
+     "clean": false,
+     "kind": "not clean"
+    },
+    {
+     "t0": 900000,
+     "t1": 1000000,
+     "lost_L": 2,
+     "lost_R": 6,
+     "clean": false,
+     "kind": "not clean"
+    }
+   ],
+   "events": [
+    {
+     "t0": 300000,
+     "t1": 400000,
+     "cls": "unclear",
+     "loose": "unclear",
+     "d": 10.4,
+     "homes": [
+      "R",
+      "?"
+     ],
+     "amb": true,
+     "dcost": null,
+     "pos": [
+      [
+       319.5,
+       217.5
+      ],
+      [
+       316.5,
+       207.5
+      ]
+     ],
+     "E_after": 3.15,
+     "true": "opposite"
+    },
+    {
+     "t0": 600000,
+     "t1": 700000,
+     "cls": "unclear",
+     "loose": "unclear",
+     "d": 8.1,
+     "homes": [
+      "?",
+      "R"
+     ],
+     "amb": true,
+     "dcost": null,
+     "pos": [
+      [
+       312.5,
+       205.5
+      ],
+      [
+       304.5,
+       204.5
+      ]
+     ],
+     "E_after": 4.15,
+     "true": "like"
+    },
+    {
+     "t0": 600000,
+     "t1": 700000,
+     "cls": "unclear",
+     "loose": "unclear",
+     "d": 9.1,
+     "homes": [
+      "?",
+      "?"
+     ],
+     "amb": true,
+     "dcost": null,
+     "pos": [
+      [
+       315.5,
+       215.5
+      ],
+      [
+       306.5,
+       214.5
+      ]
+     ],
+     "E_after": 3.6,
+     "true": "like"
+    },
+    {
+     "t0": 900000,
+     "t1": 1000000,
+     "cls": "same",
+     "loose": "same",
+     "d": 7.8,
+     "homes": [
+      "L",
+      "L"
+     ],
+     "amb": false,
+     "dcost": 44.7,
+     "pos": [
+      [
+       184.5,
+       320.5
+      ],
+      [
+       179.5,
+       326.5
+      ]
+     ],
+     "E_after": 0.11,
+     "true": "like"
+    },
+    {
+     "t0": 900000,
+     "t1": 1000000,
+     "cls": "same",
+     "loose": "same",
+     "d": 8.9,
+     "homes": [
+      "R",
+      "R"
+     ],
+     "amb": false,
+     "dcost": 44.7,
+     "pos": [
+      [
+       209.5,
+       39.5
+      ],
+      [
+       205.5,
+       47.5
+      ]
+     ],
+     "E_after": 0.15,
+     "true": "like"
+    },
+    {
+     "t0": 900000,
+     "t1": 1000000,
+     "cls": "same",
+     "loose": "same",
+     "d": 8.9,
+     "homes": [
+      "R",
+      "R"
+     ],
+     "amb": false,
+     "dcost": 44.7,
+     "pos": [
+      [
+       217.5,
+       23.5
+      ],
+      [
+       213.5,
+       31.5
+      ]
+     ],
+     "E_after": 0.2,
+     "true": "like"
+    },
+    {
+     "t0": 900000,
+     "t1": 1000000,
+     "cls": "same",
+     "loose": "same",
+     "d": 9.5,
+     "homes": [
+      "R",
+      "R"
+     ],
+     "amb": false,
+     "dcost": 44.7,
+     "pos": [
+      [
+       223.5,
+       6.5
+      ],
+      [
+       220.5,
+       15.5
+      ]
+     ],
+     "E_after": 0.17,
+     "true": "like"
+    }
+   ]
+  },
+  {
+   "D": 0.002,
+   "T": 0.07,
+   "seed": 2,
+   "method": "vortex",
+   "n_core": [
+    24,
+    24,
+    24,
+    24,
+    24,
+    24,
+    18,
+    18,
+    18,
+    28,
+    14
+   ],
+   "n_events": 11,
+   "same": 4,
+   "cross": 0,
+   "unclear": 7,
+   "same_loose": 5,
+   "cross_loose": 0,
+   "born_pairs": 6,
+   "left_over": [
+    0,
+    0
+   ],
+   "step_median": 12.0,
+   "step_p90": 30.2,
+   "home_ok_bad": [
+    192,
+    5
+   ],
+   "one_sided": 1,
+   "balanced": 0,
+   "not_clean": 2,
+   "intervals": [
+    {
+     "t0": 500000,
+     "t1": 600000,
+     "lost_L": 4,
+     "lost_R": 2,
+     "clean": true,
+     "kind": "one_sided"
+    },
+    {
+     "t0": 700000,
+     "t1": 800000,
+     "lost_L": 0,
+     "lost_R": 2,
+     "clean": false,
+     "kind": "not clean"
+    },
+    {
+     "t0": 900000,
+     "t1": 1000000,
+     "lost_L": 2,
+     "lost_R": 0,
+     "clean": false,
+     "kind": "not clean"
+    }
+   ],
+   "events": [
+    {
+     "t0": 500000,
+     "t1": 600000,
+     "cls": "same",
+     "loose": "same",
+     "d": 9.0,
+     "homes": [
+      "L",
+      "L"
+     ],
+     "amb": false,
+     "dcost": 49.2,
+     "pos": [
+      [
+       32.5,
+       263.5
+      ],
+      [
+       32.5,
+       254.5
+      ]
+     ],
+     "E_after": 0.41,
+     "true": "like"
+    },
+    {
+     "t0": 500000,
+     "t1": 600000,
+     "cls": "same",
+     "loose": "same",
+     "d": 10.0,
+     "homes": [
+      "L",
+      "L"
+     ],
+     "amb": false,
+     "dcost": 49.2,
+     "pos": [
+      [
+       32.5,
+       283.5
+      ],
+      [
+       32.5,
+       273.5
+      ]
+     ],
+     "E_after": 0.17,
+     "true": "like"
+    },
+    {
+     "t0": 500000,
+     "t1": 600000,
+     "cls": "same",
+     "loose": "same",
+     "d": 15.1,
+     "homes": [
+      "R",
+      "R"
+     ],
+     "amb": false,
+     "dcost": 49.2,
+     "pos": [
+      [
+       378.5,
+       286.5
+      ],
+      [
+       376.5,
+       301.5
+      ]
+     ],
+     "E_after": 0.09,
+     "true": "like"
+    },
+    {
+     "t0": 700000,
+     "t1": 800000,
+     "cls": "unclear",
+     "loose": "same",
+     "d": 11.0,
+     "homes": [
+      "R",
+      "R"
+     ],
+     "amb": true,
+     "dcost": 3.1,
+     "pos": [
+      [
+       358.5,
+       198.5
+      ],
+      [
+       357.5,
+       187.5
+      ]
+     ],
+     "E_after": 0.05,
+     "true": "like"
+    },
+    {
+     "t0": 900000,
+     "t1": 1000000,
+     "cls": "unclear",
+     "loose": "unclear",
+     "d": 11.7,
+     "homes": [
+      "?",
+      "?"
+     ],
+     "amb": true,
+     "dcost": null,
+     "pos": [
+      [
+       65.5,
+       187.5
+      ],
+      [
+       61.5,
+       176.5
+      ]
+     ],
+     "E_after": 0.05,
+     "true": "like"
+    },
+    {
+     "t0": 900000,
+     "t1": 1000000,
+     "cls": "same",
+     "loose": "same",
+     "d": 8.6,
+     "homes": [
+      "L",
+      "L"
+     ],
+     "amb": false,
+     "dcost": 15.2,
+     "pos": [
+      [
+       108.5,
+       153.5
+      ],
+      [
+       103.5,
+       146.5
+      ]
+     ],
+     "E_after": 3.12,
+     "true": "like"
+    },
+    {
+     "t0": 900000,
+     "t1": 1000000,
+     "cls": "unclear",
+     "loose": "unclear",
+     "d": 9.4,
+     "homes": [
+      "?",
+      "?"
+     ],
+     "amb": true,
+     "dcost": null,
+     "pos": [
+      [
+       115.5,
+       188.5
+      ],
+      [
+       107.5,
+       183.5
+      ]
+     ],
+     "E_after": 3.61,
+     "true": "like"
+    },
+    {
+     "t0": 900000,
+     "t1": 1000000,
+     "cls": "unclear",
+     "loose": "unclear",
+     "d": 8.5,
+     "homes": [
+      "?",
+      "?"
+     ],
+     "amb": true,
+     "dcost": null,
+     "pos": [
+      [
+       119.5,
+       175.5
+      ],
+      [
+       116.5,
+       167.5
+      ]
+     ],
+     "E_after": 3.16,
+     "true": "like"
+    },
+    {
+     "t0": 900000,
+     "t1": 1000000,
+     "cls": "unclear",
+     "loose": "unclear",
+     "d": 9.9,
+     "homes": [
+      "?",
+      "?"
+     ],
+     "amb": true,
+     "dcost": null,
+     "pos": [
+      [
+       148.5,
+       192.5
+      ],
+      [
+       141.5,
+       199.5
+      ]
+     ],
+     "E_after": 1.01,
+     "true": "opposite"
+    },
+    {
+     "t0": 900000,
+     "t1": 1000000,
+     "cls": "unclear",
+     "loose": "unclear",
+     "d": 8.1,
+     "homes": [
+      "?",
+      "?"
+     ],
+     "amb": true,
+     "dcost": null,
+     "pos": [
+      [
+       156.5,
+       207.5
+      ],
+      [
+       149.5,
+       203.5
+      ]
+     ],
+     "E_after": 1.01,
+     "true": "like"
+    },
+    {
+     "t0": 900000,
+     "t1": 1000000,
+     "cls": "unclear",
+     "loose": "unclear",
+     "d": 8.1,
+     "homes": [
+      "?",
+      "?"
+     ],
+     "amb": true,
+     "dcost": null,
+     "pos": [
+      [
+       163.5,
+       200.5
+      ],
+      [
+       156.5,
+       196.5
+      ]
+     ],
+     "E_after": 1.24,
+     "true": "like"
+    }
+   ]
+  },
+  {
+   "D": 0.002,
+   "T": 0.1,
+   "seed": 0,
+   "method": "vortex",
+   "n_core": [
+    24,
+    48,
+    52,
+    50,
+    20,
+    20,
+    18,
+    18,
+    14,
+    10,
+    4
+   ],
+   "n_events": 24,
+   "same": 5,
+   "cross": 0,
+   "unclear": 19,
+   "same_loose": 7,
+   "cross_loose": 1,
+   "born_pairs": 14,
+   "left_over": [
+    0,
+    0
+   ],
+   "step_median": 11.2,
+   "step_p90": 30.2,
+   "home_ok_bad": [
+    146,
+    6
+   ],
+   "one_sided": 2,
+   "balanced": 1,
+   "not_clean": 3,
+   "intervals": [
+    {
+     "t0": 200000,
+     "t1": 300000,
+     "lost_L": 0,
+     "lost_R": 0,
+     "clean": false,
+     "kind": "not clean"
+    },
+    {
+     "t0": 300000,
+     "t1": 400000,
+     "lost_L": 2,
+     "lost_R": 3,
+     "clean": false,
+     "kind": "not clean"
+    },
+    {
+     "t0": 500000,
+     "t1": 600000,
+     "lost_L": 0,
+     "lost_R": 2,
+     "clean": true,
+     "kind": "one_sided"
+    },
+    {
+     "t0": 700000,
+     "t1": 800000,
+     "lost_L": 2,
+     "lost_R": 2,
+     "clean": true,
+     "kind": "balanced"
+    },
+    {
+     "t0": 800000,
+     "t1": 900000,
+     "lost_L": 4,
+     "lost_R": 0,
+     "clean": true,
+     "kind": "one_sided"
+    },
+    {
+     "t0": 900000,
+     "t1": 1000000,
+     "lost_L": 3,
+     "lost_R": 3,
+     "clean": false,
+     "kind": "not clean"
+    }
+   ],
+   "events": [
+    {
+     "t0": 200000,
+     "t1": 300000,
+     "cls": "unclear",
+     "loose": "unclear",
+     "d": 10.0,
+     "homes": [
+      "?",
+      "?"
+     ],
+     "amb": true,
+     "dcost": null,
+     "pos": [
+      [
+       307.5,
+       380.5
+      ],
+      [
+       301.5,
+       4.5
+      ]
+     ],
+     "E_after": 3.22,
+     "true": "opposite"
+    },
+    {
+     "t0": 300000,
+     "t1": 400000,
+     "cls": "unclear",
+     "loose": "unclear",
+     "d": 8.2,
+     "homes": [
+      "?",
+      "?"
+     ],
+     "amb": true,
+     "dcost": null,
+     "pos": [
+      [
+       17.5,
+       40.5
+      ],
+      [
+       9.5,
+       38.5
+      ]
+     ],
+     "E_after": 0.42,
+     "true": "like"
+    },
+    {
+     "t0": 300000,
+     "t1": 400000,
+     "cls": "unclear",
+     "loose": "unclear",
+     "d": 8.5,
+     "homes": [
+      "?",
+      "?"
+     ],
+     "amb": true,
+     "dcost": null,
+     "pos": [
+      [
+       18.5,
+       25.5
+      ],
+      [
+       10.5,
+       22.5
+      ]
+     ],
+     "E_after": 0.03,
+     "true": "like"
+    },
+    {
+     "t0": 300000,
+     "t1": 400000,
+     "cls": "unclear",
+     "loose": "unclear",
+     "d": 7.6,
+     "homes": [
+      "?",
+      "?"
+     ],
+     "amb": true,
+     "dcost": null,
+     "pos": [
+      [
+       32.5,
+       45.5
+      ],
+      [
+       25.5,
+       42.5
+      ]
+     ],
+     "E_after": 3.15,
+     "true": "like"
+    },
+    {
+     "t0": 300000,
+     "t1": 400000,
+     "cls": "unclear",
+     "loose": "unclear",
+     "d": 7.6,
+     "homes": [
+      "L",
+      "?"
+     ],
+     "amb": true,
+     "dcost": null,
+     "pos": [
+      [
+       33.5,
+       32.5
+      ],
+      [
+       26.5,
+       29.5
+      ]
+     ],
+     "E_after": 0.81,
+     "true": "like"
+    },
+    {
+     "t0": 300000,
+     "t1": 400000,
+     "cls": "unclear",
+     "loose": "unclear",
+     "d": 10.0,
+     "homes": [
+      "?",
+      "L"
+     ],
+     "amb": true,
+     "dcost": null,
+     "pos": [
+      [
+       41.5,
+       45.5
+      ],
+      [
+       41.5,
+       35.5
+      ]
+     ],
+     "E_after": 4.82,
+     "true": "opposite"
+    },
+    {
+     "t0": 300000,
+     "t1": 400000,
+     "cls": "unclear",
+     "loose": "unclear",
+     "d": 7.6,
+     "homes": [
+      "?",
+      "?"
+     ],
+     "amb": true,
+     "dcost": null,
+     "pos": [
+      [
+       322.5,
+       17.5
+      ],
+      [
+       315.5,
+       14.5
+      ]
+     ],
+     "E_after": 1.62,
+     "true": "like"
+    },
+    {
+     "t0": 300000,
+     "t1": 400000,
+     "cls": "unclear",
+     "loose": "unclear",
+     "d": 8.1,
+     "homes": [
+      "?",
+      "R"
+     ],
+     "amb": true,
+     "dcost": null,
+     "pos": [
+      [
+       324.5,
+       0.5
+      ],
+      [
+       316.5,
+       383.5
+      ]
+     ],
+     "E_after": 0.75,
+     "true": "like"
+    },
+    {
+     "t0": 300000,
+     "t1": 400000,
+     "cls": "unclear",
+     "loose": "unclear",
+     "d": 7.8,
+     "homes": [
+      "R",
+      "?"
+     ],
+     "amb": true,
+     "dcost": null,
+     "pos": [
+      [
+       336.5,
+       27.5
+      ],
+      [
+       330.5,
+       22.5
+      ]
+     ],
+     "E_after": 0.37,
+     "true": "like"
+    },
+    {
+     "t0": 300000,
+     "t1": 400000,
+     "cls": "unclear",
+     "loose": "unclear",
+     "d": 8.1,
+     "homes": [
+      "R",
+      "?"
+     ],
+     "amb": true,
+     "dcost": null,
+     "pos": [
+      [
+       340.5,
+       3.5
+      ],
+      [
+       332.5,
+       2.5
+      ]
+     ],
+     "E_after": 0.19,
+     "true": "like"
+    },
+    {
+     "t0": 300000,
+     "t1": 400000,
+     "cls": "unclear",
+     "loose": "unclear",
+     "d": 7.3,
+     "homes": [
+      "?",
+      "?"
+     ],
+     "amb": true,
+     "dcost": null,
+     "pos": [
+      [
+       351.5,
+       33.5
+      ],
+      [
+       344.5,
+       31.5
+      ]
+     ],
+     "E_after": 0.13,
+     "true": "like"
+    },
+    {
+     "t0": 300000,
+     "t1": 400000,
+     "cls": "unclear",
+     "loose": "unclear",
+     "d": 8.5,
+     "homes": [
+      "?",
+      "?"
+     ],
+     "amb": true,
+     "dcost": null,
+     "pos": [
+      [
+       356.5,
+       8.5
+      ],
+      [
+       348.5,
+       5.5
+      ]
+     ],
+     "E_after": 0.04,
+     "true": "like"
+    },
+    {
+     "t0": 300000,
+     "t1": 400000,
+     "cls": "unclear",
+     "loose": "unclear",
+     "d": 8.2,
+     "homes": [
+      "?",
+      "?"
+     ],
+     "amb": true,
+     "dcost": null,
+     "pos": [
+      [
+       367.5,
+       37.5
+      ],
+      [
+       359.5,
+       35.5
+      ]
+     ],
+     "E_after": 0.09,
+     "true": "like"
+    },
+    {
+     "t0": 300000,
+     "t1": 400000,
+     "cls": "unclear",
+     "loose": "unclear",
+     "d": 8.5,
+     "homes": [
+      "?",
+      "?"
+     ],
+     "amb": true,
+     "dcost": null,
+     "pos": [
+      [
+       371.5,
+       13.5
+      ],
+      [
+       363.5,
+       10.5
+      ]
+     ],
+     "E_after": 0.01,
+     "true": "like"
+    },
+    {
+     "t0": 300000,
+     "t1": 400000,
+     "cls": "unclear",
+     "loose": "unclear",
+     "d": 8.2,
+     "homes": [
+      "?",
+      "?"
+     ],
+     "amb": true,
+     "dcost": null,
+     "pos": [
+      [
+       376.5,
+       38.5
+      ],
+      [
+       0.5,
+       36.5
+      ]
+     ],
+     "E_after": 0.16,
+     "true": "like"
+    },
+    {
+     "t0": 300000,
+     "t1": 400000,
+     "cls": "unclear",
+     "loose": "unclear",
+     "d": 7.6,
+     "homes": [
+      "?",
+      "?"
+     ],
+     "amb": true,
+     "dcost": null,
+     "pos": [
+      [
+       379.5,
+       17.5
+      ],
+      [
+       2.5,
+       20.5
+      ]
+     ],
+     "E_after": -0.0,
+     "true": "like"
+    },
+    {
+     "t0": 500000,
+     "t1": 600000,
+     "cls": "same",
+     "loose": "same",
+     "d": 11.0,
+     "homes": [
+      "R",
+      "R"
+     ],
+     "amb": false,
+     "dcost": 40.3,
+     "pos": [
+      [
+       246.5,
+       285.5
+      ],
+      [
+       245.5,
+       296.5
+      ]
+     ],
+     "E_after": 0.42,
+     "true": "like"
+    },
+    {
+     "t0": 700000,
+     "t1": 800000,
+     "cls": "same",
+     "loose": "same",
+     "d": 12.2,
+     "homes": [
+      "L",
+      "L"
+     ],
+     "amb": false,
+     "dcost": 61.6,
+     "pos": [
+      [
+       42.5,
+       91.5
+      ],
+      [
+       40.5,
+       103.5
+      ]
+     ],
+     "E_after": 0.87,
+     "true": "like"
+    },
+    {
+     "t0": 700000,
+     "t1": 800000,
+     "cls": "same",
+     "loose": "same",
+     "d": 18.4,
+     "homes": [
+      "R",
+      "R"
+     ],
+     "amb": false,
+     "dcost": 61.6,
+     "pos": [
+      [
+       334.5,
+       130.5
+      ],
+      [
+       325.5,
+       114.5
+      ]
+     ],
+     "E_after": 0.1,
+     "true": "like"
+    },
+    {
+     "t0": 800000,
+     "t1": 900000,
+     "cls": "same",
+     "loose": "same",
+     "d": 10.8,
+     "homes": [
+      "L",
+      "L"
+     ],
+     "amb": false,
+     "dcost": 20.6,
+     "pos": [
+      [
+       115.5,
+       286.5
+      ],
+      [
+       111.5,
+       296.5
+      ]
+     ],
+     "E_after": 0.02,
+     "true": "like"
+    },
+    {
+     "t0": 800000,
+     "t1": 900000,
+     "cls": "same",
+     "loose": "same",
+     "d": 10.3,
+     "homes": [
+      "L",
+      "L"
+     ],
+     "amb": false,
+     "dcost": 20.6,
+     "pos": [
+      [
+       134.5,
+       267.5
+      ],
+      [
+       129.5,
+       276.5
+      ]
+     ],
+     "E_after": 0.02,
+     "true": "like"
+    },
+    {
+     "t0": 900000,
+     "t1": 1000000,
+     "cls": "unclear",
+     "loose": "same",
+     "d": 11.2,
+     "homes": [
+      "L",
+      "L"
+     ],
+     "amb": true,
+     "dcost": 5.2,
+     "pos": [
+      [
+       141.5,
+       327.5
+      ],
+      [
+       136.5,
+       337.5
+      ]
+     ],
+     "E_after": 0.33,
+     "true": "like"
+    },
+    {
+     "t0": 900000,
+     "t1": 1000000,
+     "cls": "unclear",
+     "loose": "cross",
+     "d": 9.8,
+     "homes": [
+      "L",
+      "R"
+     ],
+     "amb": true,
+     "dcost": 22.6,
+     "pos": [
+      [
+       157.5,
+       307.5
+      ],
+      [
+       153.5,
+       316.5
+      ]
+     ],
+     "E_after": -0.01,
+     "true": "like"
+    },
+    {
+     "t0": 900000,
+     "t1": 1000000,
+     "cls": "unclear",
+     "loose": "same",
+     "d": 10.8,
+     "homes": [
+      "R",
+      "R"
+     ],
+     "amb": true,
+     "dcost": 5.2,
+     "pos": [
+      [
+       229.5,
+       18.5
+      ],
+      [
+       223.5,
+       27.5
+      ]
+     ],
+     "E_after": -0.46,
+     "true": "like"
+    }
+   ]
+  },
+  {
+   "D": 0.002,
+   "T": 0.1,
+   "seed": 1,
+   "method": "vortex",
+   "n_core": [
+    24,
+    24,
+    22,
+    22,
+    18,
+    14,
+    14,
+    12,
+    12,
+    12,
+    12
+   ],
+   "n_events": 6,
+   "same": 4,
+   "cross": 0,
+   "unclear": 2,
+   "same_loose": 6,
+   "cross_loose": 0,
+   "born_pairs": 0,
+   "left_over": [
+    0,
+    0
+   ],
+   "step_median": 14.3,
+   "step_p90": 35.0,
+   "home_ok_bad": [
+    147,
+    13
+   ],
+   "one_sided": 2,
+   "balanced": 1,
+   "not_clean": 1,
+   "intervals": [
+    {
+     "t0": 100000,
+     "t1": 200000,
+     "lost_L": 0,
+     "lost_R": 2,
+     "clean": true,
+     "kind": "one_sided"
+    },
+    {
+     "t0": 300000,
+     "t1": 400000,
+     "lost_L": 2,
+     "lost_R": 2,
+     "clean": true,
+     "kind": "balanced"
+    },
+    {
+     "t0": 400000,
+     "t1": 500000,
+     "lost_L": 2,
+     "lost_R": 2,
+     "clean": false,
+     "kind": "not clean"
+    },
+    {
+     "t0": 600000,
+     "t1": 700000,
+     "lost_L": 2,
+     "lost_R": 0,
+     "clean": true,
+     "kind": "one_sided"
+    }
+   ],
+   "events": [
+    {
+     "t0": 100000,
+     "t1": 200000,
+     "cls": "same",
+     "loose": "same",
+     "d": 11.0,
+     "homes": [
+      "R",
+      "R"
+     ],
+     "amb": false,
+     "dcost": 69.0,
+     "pos": [
+      [
+       343.5,
+       209.5
+      ],
+      [
+       342.5,
+       220.5
+      ]
+     ],
+     "E_after": 0.31,
+     "true": "like"
+    },
+    {
+     "t0": 300000,
+     "t1": 400000,
+     "cls": "same",
+     "loose": "same",
+     "d": 8.9,
+     "homes": [
+      "L",
+      "L"
+     ],
+     "amb": false,
+     "dcost": 63.7,
+     "pos": [
+      [
+       135.5,
+       269.5
+      ],
+      [
+       131.5,
+       277.5
+      ]
+     ],
+     "E_after": -0.47,
+     "true": "like"
+    },
+    {
+     "t0": 300000,
+     "t1": 400000,
+     "cls": "same",
+     "loose": "same",
+     "d": 10.4,
+     "homes": [
+      "R",
+      "R"
+     ],
+     "amb": false,
+     "dcost": 63.7,
+     "pos": [
+      [
+       215.5,
+       342.5
+      ],
+      [
+       212.5,
+       352.5
+      ]
+     ],
+     "E_after": 0.0,
+     "true": "like"
+    },
+    {
+     "t0": 400000,
+     "t1": 500000,
+     "cls": "unclear",
+     "loose": "same",
+     "d": 31.9,
+     "homes": [
+      "L",
+      "L"
+     ],
+     "amb": true,
+     "dcost": 16.4,
+     "pos": [
+      [
+       182.5,
+       309.5
+      ],
+      [
+       155.5,
+       292.5
+      ]
+     ],
+     "E_after": -0.03,
+     "true": "like"
+    },
+    {
+     "t0": 400000,
+     "t1": 500000,
+     "cls": "unclear",
+     "loose": "same",
+     "d": 24.1,
+     "homes": [
+      "R",
+      "R"
+     ],
+     "amb": true,
+     "dcost": 16.4,
+     "pos": [
+      [
+       202.5,
+       335.5
+      ],
+      [
+       184.5,
+       319.5
+      ]
+     ],
+     "E_after": 0.01,
+     "true": "like"
+    },
+    {
+     "t0": 600000,
+     "t1": 700000,
+     "cls": "same",
+     "loose": "same",
+     "d": 16.8,
+     "homes": [
+      "L",
+      "L"
+     ],
+     "amb": false,
+     "dcost": 63.2,
+     "pos": [
+      [
+       125.5,
+       129.5
+      ],
+      [
+       120.5,
+       113.5
+      ]
+     ],
+     "E_after": 0.2,
+     "true": "like"
+    }
+   ]
+  },
+  {
+   "D": 0.002,
+   "T": 0.1,
+   "seed": 2,
+   "method": "vortex",
+   "n_core": [
+    24,
+    24,
+    24,
+    24,
+    24,
+    24,
+    24,
+    20,
+    16,
+    14,
+    16
+   ],
+   "n_events": 7,
+   "same": 3,
+   "cross": 0,
+   "unclear": 4,
+   "same_loose": 6,
+   "cross_loose": 0,
+   "born_pairs": 3,
+   "left_over": [
+    0,
+    0
+   ],
+   "step_median": 13.5,
+   "step_p90": 35.4,
+   "home_ok_bad": [
+    157,
+    4
+   ],
+   "one_sided": 1,
+   "balanced": 0,
+   "not_clean": 3,
+   "intervals": [
+    {
+     "t0": 500000,
+     "t1": 600000,
+     "lost_L": 0,
+     "lost_R": 2,
+     "clean": false,
+     "kind": "not clean"
+    },
+    {
+     "t0": 600000,
+     "t1": 700000,
+     "lost_L": 2,
+     "lost_R": 4,
+     "clean": false,
+     "kind": "not clean"
+    },
+    {
+     "t0": 700000,
+     "t1": 800000,
+     "lost_L": 2,
+     "lost_R": 1,
+     "clean": false,
+     "kind": "not clean"
+    },
+    {
+     "t0": 800000,
+     "t1": 900000,
+     "lost_L": 2,
+     "lost_R": 0,
+     "clean": true,
+     "kind": "one_sided"
+    }
+   ],
+   "events": [
+    {
+     "t0": 500000,
+     "t1": 600000,
+     "cls": "same",
+     "loose": "same",
+     "d": 11.2,
+     "homes": [
+      "R",
+      "R"
+     ],
+     "amb": false,
+     "dcost": 68.8,
+     "pos": [
+      [
+       248.5,
+       290.5
+      ],
+      [
+       246.5,
+       301.5
+      ]
+     ],
+     "E_after": 0.01,
+     "true": "like"
+    },
+    {
+     "t0": 600000,
+     "t1": 700000,
+     "cls": "unclear",
+     "loose": "same",
+     "d": 9.5,
+     "homes": [
+      "L",
+      "L"
+     ],
+     "amb": true,
+     "dcost": 8.8,
+     "pos": [
+      [
+       6.5,
+       24.5
+      ],
+      [
+       3.5,
+       15.5
+      ]
+     ],
+     "E_after": -0.02,
+     "true": "like"
+    },
+    {
+     "t0": 600000,
+     "t1": 700000,
+     "cls": "unclear",
+     "loose": "same",
+     "d": 14.1,
+     "homes": [
+      "R",
+      "R"
+     ],
+     "amb": true,
+     "dcost": 8.8,
+     "pos": [
+      [
+       336.5,
+       59.5
+      ],
+      [
+       334.5,
+       73.5
+      ]
+     ],
+     "E_after": 6.06,
+     "true": "like"
+    },
+    {
+     "t0": 600000,
+     "t1": 700000,
+     "cls": "unclear",
+     "loose": "same",
+     "d": 10.0,
+     "homes": [
+      "R",
+      "R"
+     ],
+     "amb": true,
+     "dcost": 8.8,
+     "pos": [
+      [
+       339.5,
+       39.5
+      ],
+      [
+       338.5,
+       49.5
+      ]
+     ],
+     "E_after": 1.99,
+     "true": "like"
+    },
+    {
+     "t0": 700000,
+     "t1": 800000,
+     "cls": "same",
+     "loose": "same",
+     "d": 10.2,
+     "homes": [
+      "L",
+      "L"
+     ],
+     "amb": false,
+     "dcost": 50.1,
+     "pos": [
+      [
+       114.5,
+       259.5
+      ],
+      [
+       112.5,
+       269.5
+      ]
+     ],
+     "E_after": 2.03,
+     "true": "like"
+    },
+    {
+     "t0": 700000,
+     "t1": 800000,
+     "cls": "unclear",
+     "loose": "unclear",
+     "d": 10.2,
+     "homes": [
+      "R",
+      "?"
+     ],
+     "amb": true,
+     "dcost": null,
+     "pos": [
+      [
+       223.5,
+       169.5
+      ],
+      [
+       221.5,
+       159.5
+      ]
+     ],
+     "E_after": 3.59,
+     "true": "opposite"
+    },
+    {
+     "t0": 800000,
+     "t1": 900000,
+     "cls": "same",
+     "loose": "same",
+     "d": 10.4,
+     "homes": [
+      "L",
+      "L"
+     ],
+     "amb": false,
+     "dcost": 69.6,
+     "pos": [
+      [
+       103.5,
+       284.5
+      ],
+      [
+       100.5,
+       294.5
+      ]
+     ],
+     "E_after": 0.52,
+     "true": "like"
+    }
+   ]
+  },
+  {
+   "D": 0.002,
+   "T": 0,
+   "seed": 0,
+   "method": "vortex",
+   "n_core": [
+    24,
+    102,
+    108
+   ],
+   "n_events": 0,
+   "same": 0,
+   "cross": 0,
+   "unclear": 0,
+   "same_loose": 0,
+   "cross_loose": 0,
+   "born_pairs": 42,
+   "left_over": [
+    0,
+    0
+   ],
+   "step_median": 6.1,
+   "step_p90": 18.0,
+   "home_ok_bad": [
+    32,
+    4
+   ],
+   "one_sided": 0,
+   "balanced": 0,
+   "not_clean": 0,
+   "intervals": [],
+   "events": []
+  }
+ ]
+}
