@@ -10,24 +10,25 @@ import argparse, json, os
 import numpy as np
 P = 16.0; Q = 2*np.pi/P
 
-def field(L, cores, seed=0, M=3, far="iso"):
+def field(L, cores, seed=0, M=3, far="iso", Ly=None):
     """far = 'iso': sum of arctan (isotropic far field; relaxes violently and opens b = 2 cores to ~ L/10, see code/farfield.py).
     far = 'smectic': adds the single-valued correction to the equilibrium strain of stripe elasticity, lam = 1/(2Q)."""
-    x, y = np.meshgrid(np.arange(L, dtype=float), np.arange(L, dtype=float), indexing="ij"); th = Q*x
+    Ly = Ly or L; Mx, My = (M, M) if Ly == L else (max(M, int(np.ceil(M*max(L, Ly)/L))), max(M, int(np.ceil(M*max(L, Ly)/Ly))))
+    x, y = np.meshgrid(np.arange(L, dtype=float), np.arange(Ly, dtype=float), indexing="ij"); th = Q*x
     for X, Y, s in cores:
-        for i in range(-M, M + 1):
-            for j in range(-M, M + 1): th += s*np.arctan2(y - Y - j*L, x - X - i*L)
+        for i in range(-Mx, Mx + 1):
+            for j in range(-My, My + 1): th += s*np.arctan2(y - Y - j*Ly, x - X - i*L)
     if far == "smectic":
-        lam = 1/(2*Q); k = 2*np.pi*np.fft.fftfreq(L); qx, qy = np.meshgrid(k, k, indexing="ij"); q2 = qx*qx + qy*qy
+        lam = 1/(2*Q); qx, qy = np.meshgrid(2*np.pi*np.fft.fftfreq(L), 2*np.pi*np.fft.fftfreq(Ly), indexing="ij"); q2 = qx*qx + qy*qy
         rho = sum(2*np.pi*s*np.exp(-1j*(qx*X + qy*Y)) for X, Y, s in cores)
         den = (qx*qx + lam**2*qy**4)*q2; den[den == 0] = np.inf
         th = th + np.real(np.fft.ifft2(rho*qx*qy*(lam**2*qy*qy - 1)/den))
-    m = np.zeros((3, L, L)); m[0] = np.cos(th); m[1] = np.sin(th)
+    m = np.zeros((3, L, Ly)); m[0] = np.cos(th); m[1] = np.sin(th)
     m += 1e-3*np.random.default_rng(1000 + seed).standard_normal(m.shape)
     return (m/np.sqrt((m*m).sum(0))).astype(np.float32)
 
-def cores_pair(L, d):
-    cx, cy = L/4 + .5, L/2 + .5
+def cores_pair(L, d, Ly=None):
+    cx, cy = L/4 + .5, (Ly or L)/2 + .5
     return [(cx, cy - d/2, 1), (cx, cy + d/2, 1), (cx + L/2, cy - d/2, -1), (cx + L/2, cy + d/2, -1)]
 
 def cores_gas(L, n, dmin, seed):
@@ -44,10 +45,12 @@ if __name__ == "__main__":
     ap = argparse.ArgumentParser(); ap.add_argument("kind", choices=("pair", "gas")); ap.add_argument("--L", type=int, required=True)
     ap.add_argument("--d", type=float, default=12.0); ap.add_argument("--n", type=int, default=12); ap.add_argument("--dmin", type=float, default=40.0)
     ap.add_argument("--far", choices=("iso", "smectic"), default="iso", help="far field of the initial phase (default iso = handoff 5 fields)")
+    ap.add_argument("--Ly", type=int, default=0, help="pair only: box size along the stripes (axis 1), 0 = L.  The field has shape (3, L, Ly); the opposite core stays L/2 away along Q")
     ap.add_argument("--seed", type=int, default=0); ap.add_argument("--out", default="../../out/large/init"); a = ap.parse_args()
     os.makedirs(a.out, exist_ok=True)
-    cores = cores_pair(a.L, a.d) if a.kind == "pair" else cores_gas(a.L, a.n, a.dmin, a.seed)
-    name = (f"pair_L{a.L}_d{a.d:g}_s{a.seed}" if a.kind == "pair" else f"gas_L{a.L}_n{a.n}_s{a.seed}") + ("_smectic" if a.far == "smectic" else "")
-    np.savez_compressed(os.path.join(a.out, name + ".npz"), m=field(a.L, cores, a.seed, far=a.far))
-    json.dump(dict(kind=a.kind, L=a.L, cores=cores), open(os.path.join(a.out, name + ".json"), "w"))
+    assert not a.Ly or a.kind == "pair"
+    cores = cores_pair(a.L, a.d, a.Ly or None) if a.kind == "pair" else cores_gas(a.L, a.n, a.dmin, a.seed)
+    name = (f"pair_L{a.L}" + (f"x{a.Ly}" if a.Ly else "") + f"_d{a.d:g}_s{a.seed}" if a.kind == "pair" else f"gas_L{a.L}_n{a.n}_s{a.seed}") + ("_smectic" if a.far == "smectic" else "")
+    np.savez_compressed(os.path.join(a.out, name + ".npz"), m=field(a.L, cores, a.seed, far=a.far, Ly=a.Ly or None))
+    json.dump(dict(kind=a.kind, L=a.L, Ly=a.Ly or a.L, cores=cores), open(os.path.join(a.out, name + ".json"), "w"))
     print(os.path.join(a.out, name + ".npz"), len(cores), "cores")

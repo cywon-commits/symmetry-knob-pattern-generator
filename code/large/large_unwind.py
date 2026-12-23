@@ -20,22 +20,24 @@ ap.add_argument("--T", type=float, default=0.0, help="Langevin noise temperature
 ap.add_argument("--init", default="", help="start from this saved field (.npy, or .npz with key m; shape (3,L,L)) instead of the b = 2 quadrupole")
 ap.add_argument("--tag", default="", help="suffix for output names, e.g. _T0.002_from_frozen")
 ap.add_argument("--snap", type=int, default=0, help="save the field every SNAP steps as <stem>_snap<t>.npz (float16, key m); 0 = off")
+ap.add_argument("--Ly", type=int, default=0, help="box size along the stripes (axis 1); 0 = L (square).  --L is then the size along Q (axis 0).  Needs --init; '_Ly<Ly>' is added to the output name")
 a = ap.parse_args()
 xp = np
 if a.gpu:
     import cupy as xp
 os.makedirs(a.out, exist_ok=True)
-stem = os.path.join(a.out, f"unw_L{a.L}_D{a.D}_s{a.seed}{a.tag}")
+stem = os.path.join(a.out, f"unw_L{a.L}_D{a.D}_s{a.seed}{a.tag}" + (f"_Ly{a.Ly}" if a.Ly else ""))
 P, K, CAP = 16.0, 0.19, 10.0
-L = a.L
-kx = 2*np.pi*np.fft.fftfreq(L); ky = 2*np.pi*np.fft.rfftfreq(L)
+L = a.L; Ly = a.Ly or L
+assert Ly == L or a.init, "--Ly needs --init (make_init.py pair --Ly)"
+kx = 2*np.pi*np.fft.fftfreq(L); ky = 2*np.pi*np.fft.rfftfreq(Ly)
 KX, KY = np.meshgrid(kx, ky, indexing="ij"); Lk_np = ring_op(KX, KY, P, K, CAP)
 Lk = xp.asarray(Lk_np); den = 1.0 + a.dt*Lk; denz = den + a.dt*2.0*a.D
 
 def energy(m):
     ex = 0.0
     for c in m:
-        ex += float((c*xp.fft.irfft2(Lk*xp.fft.rfft2(c), s=(L, L))).sum())/2
+        ex += float((c*xp.fft.irfft2(Lk*xp.fft.rfft2(c), s=(L, Ly))).sum())/2
     return ex
 
 if os.path.exists(stem + ".npy"):
@@ -43,7 +45,7 @@ if os.path.exists(stem + ".npy"):
 else:
     if a.init:
         z = np.load(a.init); z = z["m"] if a.init.endswith(".npz") else z
-        assert z.shape == (3, L, L), f"--init shape {z.shape} != (3, {L}, {L})"
+        assert z.shape == (3, L, Ly), f"--init shape {z.shape} != (3, {L}, {Ly})"
         z = z.astype(np.float64); z /= np.sqrt((z*z).sum(0))
     m = xp.asarray(z if a.init else init(L, 2, seed=a.seed)); log = []; t = 0
 def frozen(log):
@@ -57,7 +59,7 @@ while t < a.tmax:
     for _ in range(a.chunk):
         if a.T > 0: m = m + np.sqrt(2*a.T*a.dt)*noise_rng.standard_normal(m.shape)
         F = xp.fft.rfft2(m, axes=(-2, -1))
-        m = xp.stack([xp.fft.irfft2(F[0]/den, s=(L, L)), xp.fft.irfft2(F[1]/den, s=(L, L)), xp.fft.irfft2(F[2]/denz, s=(L, L))])
+        m = xp.stack([xp.fft.irfft2(F[0]/den, s=(L, Ly)), xp.fft.irfft2(F[1]/den, s=(L, Ly)), xp.fft.irfft2(F[2]/denz, s=(L, Ly))])
         m /= xp.sqrt((m*m).sum(0))
     t += a.chunk
     mz2 = m[2]**2; E = energy(m)
