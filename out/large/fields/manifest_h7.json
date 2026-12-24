@@ -1,0 +1,42 @@
+{
+ "unw_L512_D0.0004_s2_h7_sm_d12_Ly256.npz": {
+  "Lx": 512,
+  "Ly": 256,
+  "D": 0.0004,
+  "seed": 2,
+  "t_last": 590000,
+  "E_ring_last": 16.810860270855695,
+  "done": true,
+  "sha256_src": "2084aaa117f0dcd43a6ce2e6ab5e5bd25cd27581f30119b2aa43c56d6aff8f0c"
+ },
+ "unw_L512_D0.0005_s2_h7_sm_d12_Ly256.npz": {
+  "Lx": 512,
+  "Ly": 256,
+  "D": 0.0005,
+  "seed": 2,
+  "t_last": 300000,
+  "E_ring_last": 18.866163512754362,
+  "done": true,
+  "sha256_src": "2384034ac8a51ae896e5b06937ace44d182ee81af7c6bfe377b029c6437e906f"
+ },
+ "unw_L256_D0.001_s2_h7_sm_d12_Ly512.npz": {
+  "Lx": 256,
+  "Ly": 512,
+  "D": 0.001,
+  "seed": 2,
+  "t_last": 410000,
+  "E_ring_last": 5.240556360013326,
+  "done": true,
+  "sha256_src": "a3faa6b699b3dc530832b2099545ba14e46f909375ec5cfb38cd7928722d7152"
+ },
+ "unw_L256_D0.0012_s2_h7_sm_d12_Ly512.npz": {
+  "Lx": 256,
+  "Ly": 512,
+  "D": 0.0012,
+  "seed": 2,
+  "t_last": 250000,
+  "E_ring_last": 18.714188141214784,
+  "done": true,
+  "sha256_src": "2f8d9293f36cff6837f09bc99727b9802b221df421e61b7c8a38f972feb749fb"
+ }
+}
