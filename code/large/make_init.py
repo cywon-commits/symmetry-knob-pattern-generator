@@ -10,12 +10,20 @@ import argparse, json, os
 import numpy as np
 P = 16.0; Q = 2*np.pi/P
 
-def field(L, cores, seed=0, M=3, far="iso", Ly=None):
+def field(L, cores, seed=0, M=3, far="iso", Ly=None, exact=False):
     """far = 'iso': sum of arctan (isotropic far field; relaxes violently and opens b = 2 cores to ~ L/10, see code/farfield.py).
     far = 'smectic': adds the single-valued correction to the equilibrium strain of stripe elasticity, lam = 1/(2Q)."""
     Ly = Ly or L; Mx, My = (M, M) if Ly == L else (max(M, int(np.ceil(M*max(L, Ly)/L))), max(M, int(np.ceil(M*max(L, Ly)/Ly))))
     x, y = np.meshgrid(np.arange(L, dtype=float), np.arange(Ly, dtype=float), indexing="ij"); th = Q*x
-    for X, Y, s in cores:
+    if exact:
+        # all y images summed exactly: sum_j arctan2(y - j*Ly, x) = arg sinh(pi (x + iy)/Ly); x images converge exponentially.
+        # The linear term makes the winding along y equal to +-b in the two half boxes (a multiple of 2 pi, so the field is periodic).
+        bx = sum(s for X, Y, s in cores if s > 0); th = th - np.pi*bx*y/Ly
+        for X, Y, s in cores:
+            for i in range(-M, M + 1):
+                u = np.pi*(x - X - i*L)/Ly; v = np.pi*(y - Y)/Ly; th += s*np.arctan2(np.sin(v), np.tanh(u)*np.cos(v))
+    else:
+      for X, Y, s in cores:
         for i in range(-Mx, Mx + 1):
             for j in range(-My, My + 1): th += s*np.arctan2(y - Y - j*Ly, x - X - i*L)
     if far == "smectic":
@@ -46,7 +54,7 @@ if __name__ == "__main__":
     ap.add_argument("--d", type=float, default=12.0); ap.add_argument("--n", type=int, default=12); ap.add_argument("--dmin", type=float, default=40.0)
     ap.add_argument("--far", choices=("iso", "smectic"), default="iso", help="far field of the initial phase (default iso = handoff 5 fields)")
     ap.add_argument("--Ly", type=int, default=0, help="pair only: box size along the stripes (axis 1), 0 = L.  The field has shape (3, L, Ly); the opposite core stays L/2 away along Q")
-    ap.add_argument("--jitter", type=float, default=0.0, help="pair only: shift every core by a uniform random (dx, dy), each within +- JITTER*sqrt(L), minus the mean shift of its sign (seeded by --seed); '_j<JITTER>' is added to the name")
+    ap.add_argument("--jitter", type=float, default=0.0, help="pair only: shift every core by a uniform random (dx, dy), each within +- JITTER*sqrt(L), minus the mean shift of its sign (seeded by --seed); '_j<JITTER>' is added to the name; also switches to the exact periodic image sum")
     ap.add_argument("--seed", type=int, default=0); ap.add_argument("--out", default="../../out/large/init"); a = ap.parse_args()
     os.makedirs(a.out, exist_ok=True)
     assert not a.Ly or a.kind == "pair"
@@ -57,6 +65,6 @@ if __name__ == "__main__":
         for g in ([0, 1], [2, 3]): sh[g] -= sh[g].mean(0)      # keep both core centres: a net dipole would not fit the periodic box
         cores = [(float(X + u), float(Y + v), s) for (X, Y, s), (u, v) in zip(cores, sh)]
     name = (f"pair_L{a.L}" + (f"x{a.Ly}" if a.Ly else "") + f"_d{a.d:g}_s{a.seed}" + (f"_j{a.jitter:g}" if a.jitter else "") if a.kind == "pair" else f"gas_L{a.L}_n{a.n}_s{a.seed}") + ("_smectic" if a.far == "smectic" else "")
-    np.savez_compressed(os.path.join(a.out, name + ".npz"), m=field(a.L, cores, a.seed, far=a.far, Ly=a.Ly or None))
+    np.savez_compressed(os.path.join(a.out, name + ".npz"), m=field(a.L, cores, a.seed, far=a.far, Ly=a.Ly or None, exact=a.jitter > 0))
     json.dump(dict(kind=a.kind, L=a.L, Ly=a.Ly or a.L, cores=cores), open(os.path.join(a.out, name + ".json"), "w"))
     print(os.path.join(a.out, name + ".npz"), len(cores), "cores")

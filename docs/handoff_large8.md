@@ -1,6 +1,7 @@
 # 큰 계산 의뢰서 8 (Claude Code용): 보호 문턱의 축척 D·L_x²
 
 작성: 2026-12-28. 저장소 `cywon-commits/symmetry-knob-pattern-generator`.
+**보류: 초기 장의 주기 경계 문제를 고치는 중이다. 이 줄이 없어진 뒤에 시작한다.**
 의뢰서 7의 최종 보고(`docs/results_large7.md`)와 연구 문서 2.19(c) "의뢰서 7의 결과와 L_x^(−2) 축척"에 이어진다.
 환경과 규칙은 `docs/new_env_setup.md`, 의뢰서 3의 0절·0.1절과 같다.
 - `out/large/`에만 쓰고, 기존 요약과 기존 실행 파일은 덮어쓰지 않는다. 요약 이름에는 `_v8`을 붙인다.
