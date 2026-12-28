@@ -46,11 +46,17 @@ if __name__ == "__main__":
     ap.add_argument("--d", type=float, default=12.0); ap.add_argument("--n", type=int, default=12); ap.add_argument("--dmin", type=float, default=40.0)
     ap.add_argument("--far", choices=("iso", "smectic"), default="iso", help="far field of the initial phase (default iso = handoff 5 fields)")
     ap.add_argument("--Ly", type=int, default=0, help="pair only: box size along the stripes (axis 1), 0 = L.  The field has shape (3, L, Ly); the opposite core stays L/2 away along Q")
+    ap.add_argument("--jitter", type=float, default=0.0, help="pair only: shift every core by a uniform random (dx, dy), each within +- JITTER*sqrt(L), minus the mean shift of its sign (seeded by --seed); '_j<JITTER>' is added to the name")
     ap.add_argument("--seed", type=int, default=0); ap.add_argument("--out", default="../../out/large/init"); a = ap.parse_args()
     os.makedirs(a.out, exist_ok=True)
     assert not a.Ly or a.kind == "pair"
     cores = cores_pair(a.L, a.d, a.Ly or None) if a.kind == "pair" else cores_gas(a.L, a.n, a.dmin, a.seed)
-    name = (f"pair_L{a.L}" + (f"x{a.Ly}" if a.Ly else "") + f"_d{a.d:g}_s{a.seed}" if a.kind == "pair" else f"gas_L{a.L}_n{a.n}_s{a.seed}") + ("_smectic" if a.far == "smectic" else "")
+    if a.jitter:
+        assert a.kind == "pair"
+        sh = np.random.default_rng(5000 + a.seed).uniform(-1, 1, (len(cores), 2))*a.jitter*np.sqrt(a.L)
+        for g in ([0, 1], [2, 3]): sh[g] -= sh[g].mean(0)      # keep both core centres: a net dipole would not fit the periodic box
+        cores = [(float(X + u), float(Y + v), s) for (X, Y, s), (u, v) in zip(cores, sh)]
+    name = (f"pair_L{a.L}" + (f"x{a.Ly}" if a.Ly else "") + f"_d{a.d:g}_s{a.seed}" + (f"_j{a.jitter:g}" if a.jitter else "") if a.kind == "pair" else f"gas_L{a.L}_n{a.n}_s{a.seed}") + ("_smectic" if a.far == "smectic" else "")
     np.savez_compressed(os.path.join(a.out, name + ".npz"), m=field(a.L, cores, a.seed, far=a.far, Ly=a.Ly or None))
     json.dump(dict(kind=a.kind, L=a.L, Ly=a.Ly or a.L, cores=cores), open(os.path.join(a.out, name + ".json"), "w"))
     print(os.path.join(a.out, name + ".npz"), len(cores), "cores")
