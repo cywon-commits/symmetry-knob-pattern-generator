@@ -1,0 +1,123 @@
+{
+ "pair_L256x256_d12_s0_j0.1_smectic.npz": {
+  "ok": true,
+  "charges": [
+   1,
+   1,
+   -1,
+   -1
+  ],
+  "seam": 0.00586,
+  "ref": 0.00654
+ },
+ "pair_L256x256_d12_s1_j0.1_smectic.npz": {
+  "ok": true,
+  "charges": [
+   1,
+   1,
+   -1,
+   -1
+  ],
+  "seam": 0.00667,
+  "ref": 0.0062
+ },
+ "pair_L256x256_d12_s2_j0.1_smectic.npz": {
+  "ok": true,
+  "charges": [
+   1,
+   1,
+   -1,
+   -1
+  ],
+  "seam": 0.00676,
+  "ref": 0.00708
+ },
+ "pair_L256x256_d12_s3_j0.1_smectic.npz": {
+  "ok": true,
+  "charges": [
+   1,
+   1,
+   -1,
+   -1
+  ],
+  "seam": 0.0069,
+  "ref": 0.00843
+ },
+ "pair_L576x384_d18_s0_j0.1_smectic.npz": {
+  "ok": true,
+  "charges": [
+   1,
+   1,
+   -1,
+   -1
+  ],
+  "seam": 0.0079,
+  "ref": 0.00694
+ },
+ "pair_L576x384_d18_s1_j0.1_smectic.npz": {
+  "ok": true,
+  "charges": [
+   1,
+   1,
+   -1,
+   -1
+  ],
+  "seam": 0.00763,
+  "ref": 0.0063
+ },
+ "pair_L576x384_d18_s2_j0.1_smectic.npz": {
+  "ok": true,
+  "charges": [
+   1,
+   1,
+   -1,
+   -1
+  ],
+  "seam": 0.00761,
+  "ref": 0.00753
+ },
+ "pair_L576x384_d18_s3_j0.1_smectic.npz": {
+  "ok": true,
+  "charges": [
+   1,
+   1,
+   -1,
+   -1
+  ],
+  "seam": 0.00677,
+  "ref": 0.00894
+ },
+ "pair_L1024x512_d24_s0_j0.1_smectic.npz": {
+  "ok": true,
+  "charges": [
+   1,
+   1,
+   -1,
+   -1
+  ],
+  "seam": 0.00724,
+  "ref": 0.00751
+ },
+ "pair_L1024x512_d24_s1_j0.1_smectic.npz": {
+  "ok": true,
+  "charges": [
+   1,
+   1,
+   -1,
+   -1
+  ],
+  "seam": 0.00678,
+  "ref": 0.0074
+ },
+ "pair_L1024x512_d24_s2_j0.1_smectic.npz": {
+  "ok": true,
+  "charges": [
+   1,
+   1,
+   -1,
+   -1
+  ],
+  "seam": 0.00734,
+  "ref": 0.00684
+ }
+}
