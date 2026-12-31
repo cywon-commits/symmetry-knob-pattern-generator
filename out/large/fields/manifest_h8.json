@@ -1,0 +1,32 @@
+{
+ "unw_L256_D0.001526_s0_h8_scale_Ly256.npz": {
+  "Lx": 256,
+  "Ly": 256,
+  "D": 0.001526,
+  "seed": 0,
+  "t_last": 260000,
+  "E_ring_last": 19.249727035894175,
+  "done": true,
+  "sha256_src": "84a903a3e9d77a3d318ea625492cedb774226c7da942a82af00b4d67d8ab057f"
+ },
+ "unw_L576_D0.0004823_s0_h8_scale_Ly384.npz": {
+  "Lx": 576,
+  "Ly": 384,
+  "D": 0.0004823,
+  "seed": 0,
+  "t_last": 1300000,
+  "E_ring_last": 19.7681151249161,
+  "done": true,
+  "sha256_src": "1fe95752c917b2768c47ecaa45490c21ebe4ff79f8928b5a6736391799cc3449"
+ },
+ "unw_L1024_D0.0001192_s0_h8_scale_Ly512.npz": {
+  "Lx": 1024,
+  "Ly": 512,
+  "D": 0.0001192,
+  "seed": 0,
+  "t_last": 4200000,
+  "E_ring_last": 17.995170341607867,
+  "done": true,
+  "sha256_src": "72affa49fb812b6befaa940aaaad3ec3eb34b17c9c9d1a72f13b157ebb87eb1f"
+ }
+}
